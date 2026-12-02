@@ -2,7 +2,10 @@
 (function () {
   var nav = document.getElementById("toc"), title = document.getElementById("toc-title");
   if (!nav || !title) return;
-  var items = [].slice.call(nav.querySelectorAll(":scope > ol > li")).filter(function (li) { return li.querySelector(":scope > ol"); });
+  // Page de la vue par chapitre (décision 115.A) : une seule entrée, rien à replier ; le bouton du
+  // haut prend le libellé et le nom que donne la page (« Haut du chapitre »).
+  var haut = nav.getAttribute("data-toc-haut"), local = !!haut;
+  var items = local ? [] : [].slice.call(nav.querySelectorAll(":scope > ol > li")).filter(function (li) { return li.querySelector(":scope > ol"); });
   function set(li, open) {
     li.classList.toggle("toc-closed", !open);
     var b = li.querySelector(":scope > .toc-tw"), name = li.querySelector(":scope > a").textContent.trim();
@@ -20,13 +23,20 @@
   var bar = document.createElement("div"); bar.className = "toc-all"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Replier ou déplier le sommaire");
   bar.innerHTML = '<button type="button" data-toc-all="open"><svg class="hi" focusable="false" aria-hidden="true"><use href="#ti-chevrons-down"/></svg> Tout déplier</button><button type="button" data-toc-all="close"><svg class="hi" focusable="false" aria-hidden="true"><use href="#ti-chevrons-up"/></svg> Tout replier</button>'
     + '<button type="button" data-toc-top aria-label="Haut de page, revenir au début du document"><svg class="hi" focusable="false" aria-hidden="true"><use href="#ti-arrow-bar-to-up"/></svg> Haut de page</button>';
+  if (local) {
+    bar.removeAttribute("role"); bar.removeAttribute("aria-label");
+    [].slice.call(bar.querySelectorAll("[data-toc-all]")).forEach(function (b) { bar.removeChild(b); });
+    var top = bar.querySelector("[data-toc-top]");
+    top.setAttribute("aria-label", nav.getAttribute("data-toc-haut-nom") || haut);
+    top.lastChild.nodeValue = " " + haut;
+  }
   title.parentNode.insertBefore(bar, title.nextSibling);
   bar.addEventListener("click", function (e) {
     
     if (e.target.closest("[data-toc-top]")) {
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("rc-motion-off");
       window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
-      var first = document.querySelector(".titlepage h1") || document.body;
+      var first = document.querySelector(".titlepage h1") || (local && document.querySelector("main h2")) || document.body;
       if (!first.hasAttribute("tabindex")) first.setAttribute("tabindex", "-1");
       first.focus({ preventScroll: true });
       if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);

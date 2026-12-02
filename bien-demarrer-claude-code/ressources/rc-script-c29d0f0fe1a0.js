@@ -418,7 +418,15 @@
   // saut (marge sous la barre, plus 8 px) : le repère dit donc ce qu'un saut vient d'atteindre.
   var here = document.getElementById(C.here_id || "rc-here");
   if (C.here && here && window.IntersectionObserver) {
-    var hereStart = here.textContent, hereUnits = [], hereHead = new Map(), hereAbove = new Map(), hereIo = null, hereKey = "";
+    var hereStart = [].slice.call(here.childNodes), hereUnits = [], hereHead = new Map(), hereAbove = new Map(), hereIo = null, hereKey = "";
+    // Page de la vue par chapitre (décision 115.A) : le repère du haut a une forme longue (« Haut du
+    // chapitre ») et une courte (« Haut »), lue seulement quand la longue déborde de la place mesurée ;
+    // le nom complet reste celui que lit un lecteur d'écran.
+    var hereFit = function () {
+      if (!here.querySelector(":scope > .rc-here-long")) return;
+      here.classList.remove("rc-here-etroit");
+      here.classList.toggle("rc-here-etroit", here.scrollWidth > here.clientWidth);
+    };
     var hereLinks = {}, hereLink = null, hereProbe = document.getElementById("contenu") || document.querySelector("main");
     Array.prototype.forEach.call(document.querySelectorAll("main h2[id], main h3[id], main section[id] > h2, main section[id] > h3"), function (h) {
       var s = h.parentElement, u = s && s.matches("section[id]") && s.querySelector(":scope > h2, :scope > h3") === h ? s : h;
@@ -432,7 +440,8 @@
     var hereShow = function () {
       var best = null, ch = null, s;
       hereUnits.forEach(function (u) { if (hereAbove.get(u)) best = u; });
-      here.textContent = best ? headText(hereHead.get(best)) : hereStart;
+      if (best) here.textContent = headText(hereHead.get(best));
+      else { here.replaceChildren.apply(here, hereStart); hereFit(); }
       // Chapitre : la section la plus englobante qui a son lien dans le sommaire.
       for (s = best && best.closest("section[id]"); s; s = s.parentElement && s.parentElement.closest("section[id]")) {
         if (hereLinks[s.id]) ch = s;
@@ -455,9 +464,9 @@
       }, { rootMargin: "1000000px 0px " + (line - window.innerHeight) + "px 0px" });
       hereUnits.forEach(function (u) { hereIo.observe(u); });
     };
-    hereWatch();
+    hereWatch(); hereFit();
     window.addEventListener("resize", hereWatch);
-    if (window.ResizeObserver) new ResizeObserver(hereWatch).observe(bar);
+    if (window.ResizeObserver) { new ResizeObserver(hereWatch).observe(bar); new ResizeObserver(hereFit).observe(here); }
   }
 
   
