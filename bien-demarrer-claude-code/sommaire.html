@@ -2,7 +2,7 @@
 <html data-sans-entree class="rc-motion-off" lang="fr" data-forme="web">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NStr6+hs3LRZ/klM4A+zZanu0xMFtCiPLKzSNUVgKK8=' 'sha256-ldbuJjw0mtaFCpe8EdZp3Se4SDOwIvKeLZ3pFs8ip30=' 'sha256-RCIeAo1jFBFIxCmUFQoqBSUr2B4K7ICMBdZzgY5qNLo=' 'sha256-u2YUaZbU9fEbpomsKwooLSc3ZdSuSKP6msmbUaZh3VE=' 'sha256-op3MJ1MoGmVeN4Yt3ekt+/j87xSPe57CQkHSPVpjkNw=' 'sha256-5VSE7fgtSdHEO0XJnRgDJ4wsT9vliNevQ62kweDc8fg=' 'sha256-akugYHFbZk/eHdv3UdjJwlxG9Oo+1WfbT344WpKqvMo=' 'sha256-wpXMIeiDwnWmFw2GMmHADhmb0XZsag3J0rFx5FLLuw0=' 'sha256-JPdMwmiDEWNSC0cp+QyvOp713E15L3wLQo1R2p9P+Ro='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yy5FKvYU0synd9qmaP0CCeiJKBxOAXdQbpYJuP3CbaE=' 'sha256-ldbuJjw0mtaFCpe8EdZp3Se4SDOwIvKeLZ3pFs8ip30=' 'sha256-RCIeAo1jFBFIxCmUFQoqBSUr2B4K7ICMBdZzgY5qNLo=' 'sha256-u2YUaZbU9fEbpomsKwooLSc3ZdSuSKP6msmbUaZh3VE=' 'sha256-op3MJ1MoGmVeN4Yt3ekt+/j87xSPe57CQkHSPVpjkNw=' 'sha256-5VSE7fgtSdHEO0XJnRgDJ4wsT9vliNevQ62kweDc8fg=' 'sha256-akugYHFbZk/eHdv3UdjJwlxG9Oo+1WfbT344WpKqvMo=' 'sha256-wpXMIeiDwnWmFw2GMmHADhmb0XZsag3J0rFx5FLLuw0=' 'sha256-JPdMwmiDEWNSC0cp+QyvOp713E15L3wLQo1R2p9P+Ro='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script id="vd-systeme-script">(function () {
   "use strict";
   // Rangée système de la couverture et du sommaire. Animations : le HTML part avec la classe
@@ -63,15 +63,24 @@
   // Accueil (3.4.1) : ni bouton des animations ni Options ; sans commande, WCAG 2.2.2 borne tout
   // mouvement à 5 s. L'entrée joue, puis, 4,5 s après le début du chargement, tout s'immobilise :
   // l'entrée est close et la classe rc-motion-off revient, comme sous mouvement réduit.
-  function borne() {
+  var minuteurBorne = null;
+  function borne(delai) {
     if (document.getElementById("vd-animations")) { return; }
-    var t = window.performance && performance.now ? performance.now() : 0;
-    setTimeout(function () {
+    clearTimeout(minuteurBorne);
+    minuteurBorne = setTimeout(function () {
       if (window.rcEntree && window.rcEntree.couper) { window.rcEntree.couper(); }
       racine.classList.add(ARRET);
-    }, Math.max(0, 4500 - t));
+    }, Math.max(0, delai));
   }
-  function demarre() { borne(); prepare(); }
+  function demarre() { borne(4500 - (window.performance && performance.now ? performance.now() : 0)); prepare(); }
+  // Retour arrière sur l'accueil : la page restaurée du cache de navigation est une nouvelle
+  // visite, sans entrée. Les animations reprennent comme au chargement, selon les réglages de la
+  // lectrice, et la borne repart de l'affichage : tout s'immobilise 4,5 s plus tard.
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted || document.getElementById("vd-animations")) { return; }
+    racine.classList.toggle(ARRET, arretees() || calme.matches);
+    borne(4500);
+  });
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", demarre); } else { demarre(); }
 })();
 </script>
@@ -136,7 +145,7 @@
 
 
 <title>Sommaire · Bien démarrer avec Claude Code</title>
-<link rel="stylesheet" href="ressources/style-3c128ebf5fe1.css">
+<link rel="stylesheet" href="ressources/style-5c0a6d278882.css">
 <link rel="stylesheet" href="ressources/rc-style-3c2e27fda9e3.css" id="rc-style">
 <link rel="stylesheet" href="ressources/v3-icones-style-9dba96fec49e.css" id="v3-icones-style">
 <link rel="stylesheet" href="ressources/parallaxe-css-7444e2002f6a.css" id="parallaxe-css">
@@ -212,7 +221,6 @@ summary.btn-sys::-webkit-details-marker{display:none}
    le script les relance sauf si le système demande moins de mouvement ou si la lectrice les a
    arrêtées. */
 @media (prefers-reduced-motion: no-preference){
-  html:not(.rc-motion-off) .curseur{animation:crt-blink 1.1s steps(1,end) 4}
   .go-fl{transition:transform .15s ease-out}
 }
 @keyframes crt-blink{50%{opacity:0}}
@@ -283,10 +291,10 @@ html.rc-motion-off *,html.rc-motion-off *::before,html.rc-motion-off *::after{an
 </details>
 <p class="anim-note" id="vd-animations-note" hidden><span>Votre système demande moins de mouvement : le décor reste immobile.</span></p>
 </div>
-<p class="vd-exercices"><svg class="hi" aria-hidden="true" focusable="false"><use href="#ti-download"/></svg><a href="fichiers-d-exercice-v3.6.1.zip" type="application/zip" download>Télécharger les fichiers d’exercice <small>(zip, 0,2 Mo)</small></a></p>
+<p class="vd-exercices"><svg class="hi" aria-hidden="true" focusable="false"><use href="#ti-download"/></svg><a href="fichiers-d-exercice-v3.7.0.zip" type="application/zip" download>Télécharger les fichiers d’exercice <small>(zip, 0,2 Mo)</small></a></p>
 </div>
 <h1>Bien démarrer avec Claude Code</h1>
-<p class="vd-description">Guide indépendant de bonnes pratiques pour bien démarrer avec Claude Code et progresser jusqu’à la pratique experte. Version 3.6.1.</p>
+<p class="vd-description">Guide indépendant de bonnes pratiques pour bien démarrer avec Claude Code et progresser jusqu’à la pratique experte. Version 3.7.0.</p>
 </header>
 <div class="layout">
 <main id="contenu" class="vd-page">
@@ -344,10 +352,12 @@ html.rc-motion-off *,html.rc-motion-off *::before,html.rc-motion-off *::after{an
 <li><a href="sources.html">Sources</a></li>
 </ol>
 </nav>
-<h2>Autres façons de lire</h2>
+<h2>Une autre façon de lire</h2>
 <ul class="vd-liens">
 <li><a href="guide-en-une-page.html">Tout lire en une page</a></li>
-<li><a href="guide.md">Version Markdown</a></li>
+</ul>
+<h2>Autres pages</h2>
+<ul class="vd-liens">
 <li><a href="llms.txt">llms.txt, pour les assistants d’IA</a></li>
 <li><a href="mentions-legales.html">Mentions légales</a></li>
 </ul>
@@ -356,7 +366,7 @@ html.rc-motion-off *,html.rc-motion-off *::before,html.rc-motion-off *::after{an
 <footer class="site" id="pied" aria-labelledby="pied-titre">
 <div class="pied-in"><img class="pied-logo" alt="" width="56" height="56" decoding="async" hidden><p class="pied-titre" id="pied-titre">Bien démarrer avec Claude Code</p>
 <p class="pied-sous">Guide de bonnes pratiques et exercices, du premier jour à la pratique experte humaniste</p>
-<p class="pied-meta"><span>Autrice : Gabrielle Magnan</span><span class="pied-sep" aria-hidden="true"> · </span><span>Version : 3.6.1+publique.web · 2 décembre 2026</span><span class="pied-sep" aria-hidden="true"> · </span><span class="pied-edition">Édition publique</span></p>
+<p class="pied-meta"><span>Autrice : Gabrielle Magnan</span><span class="pied-sep" aria-hidden="true"> · </span><span>Version : 3.7.0+publique.web · 2 décembre 2026</span><span class="pied-sep" aria-hidden="true"> · </span><span class="pied-edition">Édition publique</span></p>
 <p class="pied-redaction">Texte de Gabrielle Magnan. Le fond vient de mes années d’expérience. Je l’ai rédigé, puis une IA l’a relu et amélioré, et a proposé des passages que j’ai validés. Les illustrations sont générées par une IA.</p>
 
 <p class="pied-contact"><a href="https://fr.tipeee.com/gmag-dev" target="_blank" rel="noopener noreferrer"><svg class="ico-marque ico-tip" focusable="false" aria-hidden="true"><use href="#ti-heart"/></svg>Soutenir ce guide sur Tipeee<span aria-hidden="true"> ↗</span><span class="sr-only"> (nouvel onglet)</span></a></p>

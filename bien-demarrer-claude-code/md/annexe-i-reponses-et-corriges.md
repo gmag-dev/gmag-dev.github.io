@@ -1,4 +1,4 @@
-> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.6.1 : « Annexe I. Réponses et corrigés ».
+> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.7.0 : « Annexe I. Réponses et corrigés ».
 >
 > - Précédent : [Annexe H. Les exemples de code, pièces de Passerelle](https://gmag-dev.github.io/bien-demarrer-claude-code/md/annexe-h-les-exemples-de-code-pieces-de-passerelle.md)
 > - Suivant : [Annexe J. Si vous reprenez Passerelle (partie 1 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/annexe-j-si-vous-reprenez-passerelle-1.md)
@@ -10,7 +10,7 @@
 
 ## Annexe I. Réponses et corrigés
 
-Dans la version web, la réponse attendue et le corrigé restent repliés sous leur question, à leur place. Cette annexe en donne la liste, chapitre par chapitre : chaque lien mène à l’encadré, qui s’ouvre par Entrée ou Espace. Dans le PDF, réponses et corrigés sont regroupés ici en entier.
+Dans la version web, la réponse attendue et le corrigé restent repliés sous leur question, à leur place. Cette annexe en donne la liste, chapitre par chapitre : chaque lien mène à l’encadré, qui s’ouvre par Entrée ou Espace.
 
 Les exercices sont masqués : la ligne « Exercices » des options les affiche de nouveau, avec cette liste.
 

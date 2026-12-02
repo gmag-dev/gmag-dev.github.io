@@ -150,7 +150,7 @@ nav.toc>ol>li>a{font-weight:700;color:#5a1e96}
 
 nav.toc ol ol a,nav.toc ol ol ol a{color:var(--heading-3)}
 nav.toc a[aria-current]{font-weight:700;border-left-color:var(--link);color:var(--text)}
-nav.toc a[aria-current]::after{content:" (vous êtes ici)";font-weight:400;font-size:.85em;color:var(--muted)}
+nav.toc a[aria-current]::after{content:" (vous\a0 êtes\a0 ici)";font-weight:400;font-size:.85em;color:var(--muted)}
 main{max-width:46rem;margin:0 auto}
 
 .topbar{position:sticky;top:0;z-index:5;display:flex;gap:.8rem;align-items:center;justify-content:space-between;
