@@ -91,8 +91,7 @@ html[data-style="classic"] .parallaxe,html[data-style="classic"] .titlepage::bef
 @media print{.parallaxe{display:none!important}.titlepage::before{display:none!important}
   .titlepage .copy{background:none!important;box-shadow:none!important}}
 /* Décor du guide complet, 3.5.0 : complément de styles/10-parallaxe-css.css, inclus après elle par
-   src/squelette.html seulement. Le guide débutant garde la feuille commune seule, inchangée, tant
-   qu'une décision n'a pas étendu ce comportement à son décor.
+   src/squelette.html seulement ; le guide débutant garde la feuille commune seule.
    1. La rue du bas entre par un fondu de 128 px au plus (--px-bf, posé par
       scripts/30-parallaxe-complet-js.js), jamais par un bord dur au milieu de l'écran.
    2. Le fond opaque passe de la rangée entière (.layout) au panneau du texte (main, élargi d'un

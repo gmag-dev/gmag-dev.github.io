@@ -419,7 +419,7 @@
   var here = document.getElementById(C.here_id || "rc-here");
   if (C.here && here && window.IntersectionObserver) {
     var hereStart = [].slice.call(here.childNodes), hereUnits = [], hereHead = new Map(), hereAbove = new Map(), hereIo = null, hereKey = "";
-    // Page de la vue par chapitre (décision 115.A) : le repère du haut a une forme longue (« Haut du
+    // Page de chapitre : le repère du haut a une forme longue (« Haut du
     // chapitre ») et une courte (« Haut »), lue seulement quand la longue déborde de la place mesurée ;
     // le nom complet reste celui que lit un lecteur d'écran.
     var hereFit = function () {

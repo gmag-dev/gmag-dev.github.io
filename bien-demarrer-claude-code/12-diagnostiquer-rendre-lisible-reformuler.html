@@ -64,29 +64,24 @@
 
 
 <title>12. Diagnostiquer, rendre lisible, reformuler · Bien démarrer avec Claude Code</title>
-<link rel="stylesheet" href="ressources/style-0571de18eca5.css">
+<link rel="stylesheet" href="ressources/style-3c128ebf5fe1.css">
 <link rel="stylesheet" href="ressources/rc-style-3c2e27fda9e3.css" id="rc-style">
 <link rel="stylesheet" href="ressources/cb-style-4b81042f4bdd.css" id="cb-style">
 <link rel="stylesheet" href="ressources/rc-ex-style-12588d698804.css" id="rc-ex-style">
 <link rel="stylesheet" href="ressources/rc-nv-style-60cf035d482e.css" id="rc-nv-style">
 <link rel="stylesheet" href="ressources/rn-style-f66795e41cf3.css" id="rn-style">
 <link rel="stylesheet" href="ressources/ext-style-13c400070e63.css" id="ext-style">
-<link rel="stylesheet" href="ressources/v3-icones-style-510b79dd3c83.css" id="v3-icones-style">
+<link rel="stylesheet" href="ressources/v3-icones-style-9dba96fec49e.css" id="v3-icones-style">
 <link rel="stylesheet" href="ressources/v3-menu-style-0dd3af316d71.css" id="v3-menu-style">
-<link rel="stylesheet" href="ressources/parallaxe-css-6af2a5e148c7.css" id="parallaxe-css">
-<link rel="stylesheet" href="ressources/soutien-style-e82c7010dc45.css" id="soutien-style">
+<link rel="stylesheet" href="ressources/parallaxe-css-7444e2002f6a.css" id="parallaxe-css">
+<link rel="stylesheet" href="ressources/soutien-style-f602dea1a792.css" id="soutien-style">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="md/12-diagnostiquer-rendre-lisible-reformuler.md">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"12. Diagnostiquer, rendre lisible, reformuler","name":"12. Diagnostiquer, rendre lisible, reformuler","description":"Le prompt de réalisation du chapitre 4 suppose que vous savez ce que vous voulez obtenir. Trois situations le mettent en défaut : un sujet que vous connaissez…","url":"https://gmag-dev.github.io/bien-demarrer-claude-code/12-diagnostiquer-rendre-lisible-reformuler.html","inLanguage":"fr","version":"3.6.0","dateModified":"2026-12-02","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","isAccessibleForFree":true,"author":{"@type":"Person","name":"Gabrielle Magnan","sameAs":"https://www.linkedin.com/in/gabrielle-magnan/"},"isPartOf":{"@type":"TechArticle","name":"Bien démarrer avec Claude Code","url":"https://gmag-dev.github.io/bien-demarrer-claude-code/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"12. Diagnostiquer, rendre lisible, reformuler","name":"12. Diagnostiquer, rendre lisible, reformuler","description":"Le prompt de réalisation du chapitre 4 suppose que vous savez ce que vous voulez obtenir. Trois situations le mettent en défaut : un sujet que vous connaissez…","url":"https://gmag-dev.github.io/bien-demarrer-claude-code/12-diagnostiquer-rendre-lisible-reformuler.html","inLanguage":"fr","version":"3.6.1","dateModified":"2026-12-02","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","isAccessibleForFree":true,"author":{"@type":"Person","name":"Gabrielle Magnan","sameAs":"https://www.linkedin.com/in/gabrielle-magnan/"},"isPartOf":{"@type":"TechArticle","name":"Bien démarrer avec Claude Code","url":"https://gmag-dev.github.io/bien-demarrer-claude-code/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bien démarrer avec Claude Code","item":"https://gmag-dev.github.io/bien-demarrer-claude-code/"},{"@type":"ListItem","position":2,"name":"Sommaire","item":"https://gmag-dev.github.io/bien-demarrer-claude-code/sommaire.html"},{"@type":"ListItem","position":3,"name":"12. Diagnostiquer, rendre lisible, reformuler","item":"https://gmag-dev.github.io/bien-demarrer-claude-code/12-diagnostiquer-rendre-lisible-reformuler.html"}]}</script>
 <style id="vd-style">.vd-ariane,.vd-page{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.vd-ariane ol,.vd-chapitres,.vd-liens{list-style:none;margin:0;padding:0}.vd-ariane ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 .25rem;margin:0 0 1rem;font-size:.95rem}.vd-ariane li:not(:last-child)::after{content:"\203A"/"";margin-inline-start:.25rem}.vd-ariane a,.vd-ariane [aria-current]{display:inline-flex;align-items:center;min-height:1.75rem;padding:0 .25rem}.vd-ariane [aria-current]{font-weight:600}.vd-page{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}.layout>.vd-page:only-child{grid-column:1/-1;width:100%;box-sizing:border-box}.vd-titre .vd-description{max-width:40rem;margin-inline:auto}.vd-chapitres li{margin:.75rem 0}.vd-chapitres a,.vd-liens a{display:inline-flex;align-items:center;min-height:1.75rem}.vd-chapitres a{font-weight:600}.vd-sous{margin:.125rem 0 0;font-size:.9rem}.vd-liens li{margin:.375rem 0}.vd-ariane a:focus-visible,.vd-page a:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:2px}#toc a[aria-current="page"]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}.vd-lire .rc-grp{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem}.vd-lire a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600;text-underline-offset:.2em}.vd-lire a:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:2px}</style>
-<style id="np-style">/* Navigation entre les pages (variante 46.C), commune aux deux guides ; balisage produit par
-   outils/guide-assemble/src/navigation_pages.rs. En haut du contenu, deux boutons fléchés
-   encadrent la position et sa progression, avec le sommaire ; en bas, deux cartes portent le titre
-   des pages voisines, puis le sommaire. Cibles de 48 pixels au moins (WCAG 2.5.8 et au-delà).
-   Chaque guide donne ses couleurs par les jetons --np-*, qui reprennent par défaut ceux du
-   guide débutant. */
+<style id="np-style">
 .np-haut,.np-bas{--np-trait:var(--trait);--np-texte:var(--texte);--np-discret:var(--discret);
   --np-lien:var(--lien);--np-fond:var(--fond);--np-focus:var(--focus)}
 .np-ico{width:1.25rem;height:1.25rem;flex:none}
@@ -122,7 +117,7 @@
   .np-progres{border:1px solid CanvasText}}
 @media print{.np-haut,.np-bas{display:none!important}}
 .np-haut,.np-bas{--np-trait:var(--border);--np-texte:var(--text);--np-discret:var(--muted);--np-lien:var(--link);--np-fond:var(--bg);--np-focus:var(--focus);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}</style>
-<style id="vd-panneau">#toc .toc-complet{margin:.25rem 0 .75rem}#toc .toc-complet a{display:inline-flex;align-items:center;gap:.4rem;min-height:max(2.75rem,44px);font-weight:600;text-underline-offset:.2em}#toc .toc-complet .hi{width:1.1em;height:1.1em;flex:none}#toc a[aria-current="page"]::after{content:none}.rc-here-court{display:none}.rc-here-etroit>.rc-here-court{display:inline}.rc-here-etroit>.rc-here-long{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}@media screen and (min-width:48rem){#toc[data-toc-haut]::after{content:"";display:block;width:100vw;max-width:100%;height:0}}</style>
+<style id="vd-panneau">#toc .toc-complet{margin:.25rem 0 .75rem}#toc .toc-complet a{display:inline-flex;align-items:center;gap:.4rem;min-height:max(2.75rem,44px);font-weight:600;text-underline-offset:.2em}#toc .toc-complet .hi{width:1.1em;height:1.1em;flex:none}#toc a[aria-current="page"]::after{content:none}.rc-here-court{display:none}.rc-here-etroit>.rc-here-court{display:inline}.rc-here-etroit>.rc-here-long{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}@media screen and (min-width:48rem){#toc[data-toc-haut]::after{content:"";display:block;width:100vw;max-width:100%;height:0}}html.rc-new-only .rc-nv-vide[hidden]{display:block!important;margin:1.5rem 0;padding:.75rem 1rem;border:1px solid var(--border);border-radius:.5rem;background:var(--nav-bg)}</style>
 </head>
 <body>
 <script id="parallaxe-avant">
@@ -224,7 +219,7 @@
 </ol></li>
 </ol>
 </nav>
-<script src="ressources/script-8371b8483291.js"></script>
+<script src="ressources/script-f74cfc39427b.js"></script>
 
 <main id="contenu" class="rc-main" data-glossaire="ressources/glossaire-44d6f7a1f9ae.json">
 <nav class="np-haut" aria-label="Chapitres, en haut de page"><a class="np-bouton np-prec" rel="prev" href="11-commits-et-collaboration.html"><svg class="np-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6l6 6" /></svg><span class="sr-only">Précédente : 11. Commits et collaboration</span></a><div class="np-position"><span class="np-libelle">Partie I · Page 15 sur 39</span><progress class="np-progres" max="39" value="15" aria-hidden="true"></progress></div><a class="np-bouton np-som" href="sommaire.html"><svg class="np-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l11 0" />
@@ -345,18 +340,18 @@
 <footer class="site" id="pied" aria-labelledby="pied-titre">
 <div class="pied-in"><img class="pied-logo" alt="" width="56" height="56" decoding="async" hidden><p class="pied-titre" id="pied-titre">Bien démarrer avec Claude Code</p>
 <p class="pied-sous">Guide de bonnes pratiques et exercices, du premier jour à la pratique experte humaniste</p>
-<p class="pied-meta"><span>Autrice : Gabrielle Magnan</span><span class="pied-sep" aria-hidden="true"> · </span><span>Version : 3.6.0+publique.web · 2 décembre 2026</span><span class="pied-sep" aria-hidden="true"> · </span><span class="pied-edition">Édition publique</span></p>
+<p class="pied-meta"><span>Autrice : Gabrielle Magnan</span><span class="pied-sep" aria-hidden="true"> · </span><span>Version : 3.6.1+publique.web · 2 décembre 2026</span><span class="pied-sep" aria-hidden="true"> · </span><span class="pied-edition">Édition publique</span></p>
 <p class="pied-redaction">Texte de Gabrielle Magnan. Le fond vient de mes années d’expérience. Je l’ai rédigé, puis une IA l’a relu et amélioré, et a proposé des passages que j’ai validés. Les illustrations sont générées par une IA.</p>
 
 <p class="pied-contact"><a href="https://fr.tipeee.com/gmag-dev" target="_blank" rel="noopener noreferrer"><svg class="ico-marque ico-tip" focusable="false" aria-hidden="true"><use href="#ti-heart"/></svg>Soutenir ce guide sur Tipeee<span aria-hidden="true"> ↗</span><span class="sr-only"> (nouvel onglet)</span></a></p>
 <p class="pied-lic">© 2026 Gabrielle Magnan · <a href="index.html#licence"><svg class="hi cc-ico" focusable="false" aria-hidden="true"><use href="#ti-creative-commons"/></svg><svg class="hi cc-ico" focusable="false" aria-hidden="true"><use href="#ti-creative-commons-by"/></svg><svg class="hi cc-ico" focusable="false" aria-hidden="true"><use href="#ti-creative-commons-nc"/></svg><svg class="hi cc-ico" focusable="false" aria-hidden="true"><use href="#ti-creative-commons-nd"/></svg><span>Licences (texte : CC BY-NC-ND 4.0 ; code : MIT) et permissions</span></a></p>
 <p class="pied-mentions"><a href="mentions-legales.html">Mentions légales</a> : éditrice, hébergeur, licences, données personnelles.</p>
-<p class="pied-haut"><a href="#contenu">Haut de page</a></p></div>
+<p class="pied-haut"><a href="#contenu">Haut du chapitre</a></p></div>
 <script src="ressources/dessins-a71ef19d5879.js"></script>
 <script id="pied-logo">(function () { var a = document.querySelector(".titlepage .title-icon"), b = document.querySelector("#pied .pied-logo"); if (a && b && a.getAttribute("src")) { b.src = a.getAttribute("src"); b.hidden = false; } })();</script>
 </footer>
 <script type="application/json" id="rc-config">{"contacts":{"linkedin":"https://www.linkedin.com/in/gabrielle-magnan/","courriel":"gmag.contact@pm.me","tipeee":"https://fr.tipeee.com/gmag-dev"},"labels":{"region":"Barre de lecture","toc":"Sommaire","here":"Haut du chapitre","search_label":"Rechercher dans la page","search_ph":"Rechercher ( / )","search_help":"Recherche tolérante aux fautes de frappe. Les mots trouvés sont surlignés dans le texte. Flèches pour parcourir la liste, Entrée pour ouvrir le résultat choisi. Sans choix dans la liste, Entrée et Maj+Entrée passent à l'occurrence suivante ou précédente, comme F3 et Maj+F3. Échap pour fermer et effacer le surlignage. Raccourci : la barre oblique ou Ctrl+K.","find":"Occurrences","find_prev":"Résultat précédent","find_next":"Résultat suivant","find_of":"{i} sur {n}","find_n":"{n} occurrence","find_n_pl":"{n} occurrences","find_none":"Aucune occurrence","find_say":"Occurrence {i} sur {n}, section {s}","find_say_nosec":"Occurrence {i} sur {n}","k_find_next":"Aller à l'occurrence suivante de la recherche (Entrée dans le champ, F3 partout)","k_find_prev":"Revenir à l'occurrence précédente (Maj+Entrée dans le champ, Maj+F3 partout)","k_enter":"Entrée","k_shift":"Maj","results":"Résultats de la recherche","opts":"Options","theme":"Thème","auto":"Auto","light":"Clair","dark":"Sombre","size":"Taille du texte","smaller":"Réduire la taille du texte","larger":"Agrandir la taille du texte","size_val":"Taille du texte : {z} %, revenir à 100 %","fs":"Plein écran","fs_exit":"Quitter le plein écran","fs_refused":"Plein écran refusé par le navigateur","pages":"Pages","pages_one":"1 page","pages_n":"{n} pages","pages_auto":"Auto","pages_auto_name":"Auto, selon la largeur de la fenêtre","pages_auto_now":"Auto, {p} pour cette largeur de fenêtre","pages_say":"Lecture sur {p}","pages_say_auto":"Lecture sur {p}, réglage automatique","contact":"Signaler une erreur","newtab":"nouvel onglet","gallery":"Figures et tableaux","g_banner":"Mode figures et tableaux : {f} figures et {t} tableaux.","g_all":"Tout","g_fig":"Figures","g_tab":"Tableaux","g_exit":"Revenir au texte","g_ctx":"Voir dans le texte","g_on":"Mode figures et tableaux activé","g_off":"Retour au texte complet","none":"Aucun résultat","n_res":"{n} résultat","n_res_pl":"{n} résultats","theme_say":"Thème {x}","size_say":"Taille du texte {z} %","theme_names":{"auto":"automatique","light":"clair","dark":"sombre"},"justify":"Justifié","justify_on":"Texte justifié","justify_off":"Texte aligné à gauche","width":"Largeur du texte","width_default":"par défaut","width_full":"pleine largeur","width_reset":"Par défaut","width_say":"Largeur du texte : {w}","align":"Alignement","display":"Affichage","tocw":"Largeur du sommaire","tocw_auto":"auto","tocw_reset":"Auto","tocw_say":"Largeur du sommaire : {w}","keys":"Raccourcis clavier","keys_on":"Activés","keys_off":"Désactivés","keys_list":"Voir la liste","keys_close":"Fermer","keys_say_on":"Raccourcis clavier activés","keys_say_off":"Raccourcis clavier désactivés","keys_note":"Les raccourcis d'une seule touche ne jouent pas pendant la saisie. On peut les désactiver dans Options, à la ligne Raccourcis clavier.","k_or":"ou","k_search":"Aller à la recherche","k_help":"Afficher cette liste","k_next":"Aller à la section suivante","k_prev":"Revenir à la section précédente","k_link":"Copier le lien de la section en cours","k_toc":"Replier ou déplier le sommaire","k_gallery":"Passer au mode figures et tableaux, ou en revenir","k_opts":"Ouvrir ou fermer les options","k_theme":"Changer de thème : Auto, Clair, Sombre","k_larger":"Agrandir le texte","k_smaller":"Réduire le texte","k_reset":"Revenir à la taille de 100 %","k_esc":"Fermer un panneau ou cette liste","k_esc_key":"Échap","k_first":"Première section atteinte","k_last":"Dernière section atteinte","anchor":"Copier le lien vers « {t} »","copied":"Lien copié","copied_say":"Lien vers « {t} » copié","copy_fail":"Copie refusée par le navigateur, le lien est dans la barre d'adresse","no_section":"Aucune section en cours","ver_new":"Une nouvelle version de ce document existe","ver_reload":"Recharger","ver_off":"Version hors ligne, non vérifiée","ver_off_at":"Version hors ligne du {d}, non vérifiée","ver_close":"Fermer","ver_close_name":"Fermer ce message"},"toc":"toc","demote":["biblio","glossaire"],"here":true,"here_id":"rc-here","glossary":"glossaire","link_icon":"\u003csvg class=\"rc-i rc-i-link rc-i-only\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1\"/>\u003cpath d=\"M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1\"/>\u003c/svg>"}</script>
-<script src="ressources/rc-script-c29d0f0fe1a0.js" id="rc-script"></script>
+<script src="ressources/rc-script-7ba38eb762d6.js" id="rc-script"></script>
 <script id="cb-script">
 (function(){
   var fr=/^fr/i.test(document.documentElement.lang||"");
@@ -417,7 +412,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addRow); else addRow();
 })();
 </script>
-<script src="ressources/rc-nv-script-632cfd087b91.js" id="rc-nv-script"></script>
+<script src="ressources/rc-nv-script-3f248d7fca5a.js" id="rc-nv-script"></script>
 <svg id="rn-icons" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><!-- Tabler Icons, MIT licence --><symbol id="ti-notes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14" />
   <path d="M9 7l6 0" />
   <path d="M9 11l6 0" />
@@ -483,7 +478,7 @@
 })();
 </script>
 <link rel="stylesheet" href="ressources/v3-outils-style-5088f91d9112.css" id="v3-outils-style">
-<script src="ressources/v3-outils-947495421fb6.js" id="v3-outils"></script>
+<script src="ressources/v3-outils-a33b0587b9dd.js" id="v3-outils"></script>
 <script id="v3-icones">
 (function () {
   try {
@@ -550,7 +545,7 @@
   }).observe(lay, { childList: true });
 })();
 </script>
-<script src="ressources/parallaxe-js-52405c0be8c9.js" id="parallaxe-js"></script>
+<script src="ressources/parallaxe-js-1927db1ea21e.js" id="parallaxe-js"></script>
 <svg id="tabler-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><!-- Tabler Icons, MIT licence --><symbol id="ti-app-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
   <path d="M6 8h.01" />
   <path d="M9 8h.01" /></symbol><symbol id="ti-arrows-split-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17h-5.397a5 5 0 0 1 -4.096 -2.133l-.514 -.734a5 5 0 0 0 -4.096 -2.133h-3.897" />

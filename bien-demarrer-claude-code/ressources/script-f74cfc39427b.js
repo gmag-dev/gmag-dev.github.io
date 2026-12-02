@@ -2,7 +2,7 @@
 (function () {
   var nav = document.getElementById("toc"), title = document.getElementById("toc-title");
   if (!nav || !title) return;
-  // Page de la vue par chapitre (décision 115.A) : une seule entrée, rien à replier ; le bouton du
+  // Page de chapitre, panneau propre à la page : une seule entrée, rien à replier ; le bouton du
   // haut prend le libellé et le nom que donne la page (« Haut du chapitre »).
   var haut = nav.getAttribute("data-toc-haut"), local = !!haut;
   var items = local ? [] : [].slice.call(nav.querySelectorAll(":scope > ol > li")).filter(function (li) { return li.querySelector(":scope > ol"); });

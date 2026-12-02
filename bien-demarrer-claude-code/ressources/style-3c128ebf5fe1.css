@@ -96,7 +96,7 @@ html[data-style="classic"] ::-webkit-scrollbar-thumb{background:var(--border);bo
 html[data-style="classic"]{scrollbar-color:var(--border) transparent}
 
 @media (max-width:47.99rem){
-  :root.rc-nav-open nav.toc.rc-toc{margin:0 -1.25rem 1rem;border:0;border-radius:0 0 14px 14px;padding:1rem 1.25rem 1.2rem;
+  :root.rc-nav-open nav.toc.rc-toc{margin:0 calc(-1 * var(--rc-gouttiere,1.25rem)) 1rem;border:0;border-radius:0 0 14px 14px;padding:1rem var(--rc-gouttiere,1.25rem) 1.2rem;
     max-height:min(75vh,40rem);box-shadow:0 14px 30px rgb(0 0 0 / .35);font-size:1rem}
   nav.toc a{padding:.32rem .5rem;line-height:1.35}
   nav.toc ol ol{padding-left:1rem}
@@ -657,7 +657,9 @@ nav.toc li.toc-part>a{font-family:"Orbitron",system-ui,"Segoe UI",sans-serif;fon
   letter-spacing:.1em;text-transform:uppercase;color:var(--heading)}
 html[data-style="classic"] nav.toc li.toc-part>a{font-family:inherit;color:var(--text)}
 
-@media screen and (max-width:80rem){ html:root:not(.rc-dp-on) .layout{padding-inline:clamp(1rem,4vw,2.5rem);box-sizing:content-box} }
+/* --rc-gouttiere : la gouttière latérale de la rangée, que le sommaire ouvert d'un écran étroit
+   reprend pour aller d'un bord à l'autre sans déborder (1.25rem hors de cette règle). */
+@media screen and (max-width:80rem){ html:root:not(.rc-dp-on) .layout{--rc-gouttiere:clamp(1rem,4vw,2.5rem);padding-inline:var(--rc-gouttiere);box-sizing:content-box} }
 .cc-ico{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.15em}
 .titlepage .copy-court{text-align:center}
 .titlepage .copy-court a span{margin-left:.35em}
@@ -682,7 +684,7 @@ html[data-style="classic"] nav.toc li.toc-part>a{font-family:inherit;color:var(-
   width:min(100%,44rem);margin:clamp(1.4rem,3.5vh,2.2rem) auto 0;padding:.9rem 0 0;border-top:1px solid var(--rule)}
 .titlepage dl.title-meta dt{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
 .titlepage dl.title-meta dd{margin:0}
-/* Cartouche (demande de l'autrice du 2026-11-25) : son nom en jaune, le lien Tipeee en rose, aux jetons de la charte de la page.
+/* Cartouche de la page de titre : le nom en jaune, le lien Tipeee en rose, aux jetons de la charte de la page.
    Jaune : --heading, #ffe14d en sombre ; en clair, sa teinte foncée #7a5200, car le jaune néon n'y tient que 1,22:1 (mesuré le
    2026-11-25 sur le fond réel). Rose : --rc-n-view, #ff4fd8 en sombre, #b0138a en clair (#ff5ad1 et #c0177f en Classique).
    Soulignement et flèche restent ; le cœur suit son lien ; le [in] garde les couleurs de LinkedIn (règle .ico-li).

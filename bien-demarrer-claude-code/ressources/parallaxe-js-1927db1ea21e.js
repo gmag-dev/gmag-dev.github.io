@@ -1,8 +1,7 @@
 
 
 // Décor du guide complet (3.5.0) : dérivé de scripts/28-parallaxe-js.js (3.4.2), que le guide
-// débutant garde inchangé tant qu'une décision n'a pas étendu ce comportement à son décor. Feuille
-// associée : styles/13-parallaxe-complet.css.
+// débutant garde tel quel. Feuille associée : styles/13-parallaxe-complet.css.
 (function () {
   "use strict";
   var box = document.querySelector(".parallaxe"), titre = document.getElementById("titre");

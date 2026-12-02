@@ -85,9 +85,8 @@
       }
       bs.forEach(function (b) {
         b.addEventListener("click", function () {
-          // Un choix explicite est toujours enregistré, même déjà coché par le système (hypothèse A
-          // de la fiche « animations sous mouvement réduit », P2-N4) ; « Activées » reste indisponible
-          // sous mouvement réduit.
+          // Un choix explicite est toujours enregistré, même déjà coché par le système ; « Activées »
+          // reste indisponible sous mouvement réduit.
           if (b.getAttribute("aria-disabled") === "true") return;
           remember(b.getAttribute("data-rc-motion") === "off"); show(); apply(); if (!off()) burst();
         });

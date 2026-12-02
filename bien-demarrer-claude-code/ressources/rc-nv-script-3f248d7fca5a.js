@@ -28,10 +28,18 @@
       + '<span class="rc-nv-note sr-only" role="status" aria-live="polite"></span>';
     row.parentNode.insertBefore(r, row.nextSibling);
     var bs = r.querySelectorAll("button"), note = r.querySelector(".rc-nv-note"), coche = window.rcRadio(r.querySelector(".rc-grp"), "[data-rc-nv]");
+    // Page de chapitre : « Quoi de neuf » est sur une autre page ; sans nouveauté, l'avis de la page
+    // (.rc-nv-vide, montré par la feuille sous le filtre) y mène. La page découpée qui porte « Quoi de
+    // neuf » garde cette section, dont le tableau mène aux nouveautés des autres pages.
+    var ailleurs = !document.getElementById("lire-quoi-de-neuf"), decoupee = !!document.querySelector("nav.np-haut");
     function show(say) {
       var seules = on(), n = count();
       coche(function (b) { return (b.getAttribute("data-rc-nv") === "seules") === seules; });
-      if (say) note.textContent = seules ? (n ? n + " nouveautés affichées, avec la page « Quoi de neuf ». Le reste du guide est masqué." : "Aucune nouveauté dans cette version : seule la page « Quoi de neuf » reste.") : "Tout le guide est affiché.";
+      if (!say) return;
+      if (!seules) note.textContent = "Tout le guide est affiché.";
+      else if (ailleurs) note.textContent = n ? n + " nouveautés affichées sur cette page. Le reste de la page est masqué." : "Aucune nouveauté sur cette page : le lien « Quoi de neuf » mène aux changements du guide.";
+      else if (decoupee) note.textContent = n ? n + " nouveautés affichées sur cette page, et la section « Quoi de neuf » reste affichée. Le reste de la page est masqué." : "La section « Quoi de neuf » reste affichée, seule : son tableau mène à chaque nouveauté, sur sa page.";
+      else note.textContent = n ? n + " nouveautés affichées, avec la page « Quoi de neuf ». Le reste du guide est masqué." : "Aucune nouveauté dans cette version : seule la page « Quoi de neuf » reste.";
     }
     bs.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-rc-nv") === "seules"); show(true); }); });
     show(false);

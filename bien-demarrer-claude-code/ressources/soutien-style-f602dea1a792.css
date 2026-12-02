@@ -1,7 +1,7 @@
-/* Soutien au guide (Tipeee), conception du 2026-11-25 : un encart fixe, à sa place dans la page, sans animation ni transition,
+/* Soutien au guide (Tipeee) : un encart fixe, à sa place dans la page, sans animation ni transition,
    sans logo ni couleur de Tipeee (cœur générique du jeu Tabler, MIT, décoratif). Jetons du thème seulement : clair, sombre,
    Cyberpunk et Classique sans autre règle. Le lien garde son soulignement : c'est un lien, pas un bouton. Cible de 44 px.
-   Demande de l'autrice du 2026-11-26 : l'encart, son lien et l'entrée de la barre prennent le rose du cartouche
+   L'encart, son lien et l'entrée de la barre prennent le rose du cartouche
    (jeton --rc-n-view, celui du lien « sur Tipeee » de la page de titre), plus le bleu des liens. */
 .soutien-encart{box-sizing:border-box;max-width:44rem;margin:4rem auto 0;padding:1rem clamp(1rem,3vw,1.4rem);border:1px solid var(--rc-n-view);
   border-radius:10px;background:var(--nav-bg);color:var(--text);font-size:.95rem;line-height:1.55;text-align:left;-webkit-hyphens:manual;hyphens:manual}
@@ -17,7 +17,7 @@ html:root .rc-main .soutien-encart p{text-align:start;-webkit-hyphens:manual;hyp
 .soutien-lien:visited{color:var(--rc-n-view)}
 .soutien-lien:hover{text-decoration-thickness:2px}
 .soutien-fin+.transparence-fin{margin-top:1.5rem}
-/* Rappels (2026-11-26) : avant « Comment lire ce guide » et sous chaque intercalaire de partie, à la largeur du texte. */
+/* Rappels : avant « Comment lire ce guide » et sous chaque intercalaire de partie, à la largeur du texte. */
 .soutien-rappel{margin:1.5rem auto 2.5rem}
 /* Barre de lecture : « Soutenir », premier élément de la barre, à la forme de ses boutons ; le libellé se replie
    aux mêmes largeurs que le leur (08-v3-icones-style.css), le nom accessible reste entier. */
@@ -34,9 +34,9 @@ html:root .rc-main .soutien-encart p{text-align:start;-webkit-hyphens:manual;hyp
 }
 /* Téléphone : la recherche cède la largeur du cœur et de sa gouttière, pour que le repère de section garde la sienne. */
 @media screen and (max-width:32.49rem){ .rc-bar .rc-search{flex-basis:9rem;min-width:4rem} }
-/* Sous-titre d'édition (décision 68.A du 2026-11-26) : seconde ligne, sous le sous-titre descriptif. */
+/* Sous-titre d'édition : seconde ligne, sous le sous-titre descriptif. */
 .titlepage .title-text .subtitle.subtitle-edition{margin-top:.35rem;font-size:clamp(.95rem,2.3vw,1.1rem);font-weight:700;color:var(--text)}
-/* Choix du 2026-11-26 : « déraisonnablement dense » en petites capitales, pour souligner la densité ;
+/* « Déraisonnablement dense » en petites capitales, pour souligner la densité ;
    le signe du second degré (🧱🤓) ne se coupe pas entre ses deux emojis. */
 .subtitle-edition .dense{font-variant-caps:small-caps;letter-spacing:.02em}
 .subtitle-edition .second-degre{white-space:nowrap}
