@@ -213,16 +213,18 @@
   })();
 
   
+  // Titres par leur rôle (window.rcTitres, en tête de page) : chapitre et section, sur toute page.
+  var DEUX = ["chapitre", "section"];
   function lien(id) { return toc ? toc.querySelector(':scope > ol a[href="#' + CSS.escape(id) + '"]') : null; }
   function heads() {
-    return main ? [].filter.call(main.querySelectorAll("h2[id], h3[id], section[id] > h2, section[id] > h3"), function (h) {
+    return main ? [].filter.call(main.querySelectorAll(window.rcTitres(DEUX, "", "[id]") + ", " + window.rcTitres(DEUX, "section[id] > ")), function (h) {
       return h.getClientRects().length > 0;
     }) : [];
   }
   // Le titre qui ouvre une section compte dès le début de la section : une image placée avant lui
   // (ouverture de chapitre) ne doit pas laisser la section précédente « en cours ».
   function haut(h) {
-    var s = h.parentElement, debut = s && s.matches("section[id]") && s.querySelector("h2, h3") === h;
+    var s = h.parentElement, debut = s && s.matches("section[id]") && s.querySelector(window.rcTitres(DEUX)) === h;
     return (debut ? s : h).getBoundingClientRect().top;
   }
   function courante() {

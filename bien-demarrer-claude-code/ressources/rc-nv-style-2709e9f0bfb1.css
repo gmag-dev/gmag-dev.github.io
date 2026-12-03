@@ -7,7 +7,7 @@
 
 html.rc-new-only main section.chapter:not(:has(.rc-nouveau)):not(:has(#lire-quoi-de-neuf)){display:none!important}
 html.rc-new-only main section.chapter section:not(:has(.rc-nouveau)):not(#lire-quoi-de-neuf){display:none!important}
-html.rc-new-only main section.chapter>:not(h2):not(section):not(.back):not(:has(.rc-nouveau)){display:none!important}
+html.rc-new-only main section.chapter>:not(:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section))):not(section):not(.back):not(:has(.rc-nouveau)){display:none!important}
 html.rc-new-only main .part-title{display:none!important}
 html.rc-new-only nav.toc li.rc-new-off{display:none!important}
 .rc-nv-note{font-size:.85em;margin:.2rem 0 0}

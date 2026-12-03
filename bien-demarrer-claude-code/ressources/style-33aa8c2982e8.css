@@ -1,5 +1,12 @@
 
 
+/* Titres par leur rôle : une page de chapitre porte son titre en h1 (classe vd-chapitre), ses sections en h2
+   (vd-section) et leurs sous-sections en h3 (vd-sous-section) ; la page unique les garde en h2, h3 et h4, sans classe.
+   Chaque règle de titre vise le rôle, à la même spécificité. Ici, sans aucune spécificité, chaque titre remonté reprend
+   la taille et les marges que le navigateur donne au niveau d'origine, là où aucune règle ne les fixe. */
+:where(h1.vd-chapitre){font-size:1.5em;margin-block:.83em}
+:where(h2.vd-section){font-size:1.17em;margin-block:1em}
+:where(h3.vd-sous-section){font-size:1em;margin-block:1.33em}
 :root{
   --bg:#f7f9fc; --text:#0d1520; --muted:#4a5a6e; --link:#0b5cad; --heading:#7a5200; --heading-2:#005f73; --heading-3:#087a55;
   --rule:#d3dce8; --code:#eaf0f6; --border:#66768c; --focus:#b0138a; --nav-bg:#eef2f8; --th:#eaf0f6;
@@ -25,7 +32,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);
   font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Times New Roman",serif;
   font-size:1.0625rem;line-height:1.65}
-h1,h2,h3,h4,.box-title,figcaption,caption,nav,.sans,table{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+h1:where(:not(.vd-chapitre)),:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4),.box-title,figcaption,caption,nav,.sans,table{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--link);text-decoration:underline;text-underline-offset:.15em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
@@ -52,7 +59,7 @@ a:hover{text-decoration-thickness:2px}
 
 .layout{display:block;max-width:80rem;margin:0 auto;padding:0 1.25rem}
 nav.toc{background:var(--nav-bg);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.1rem;margin:1.5rem 0;font-size:.95rem;line-height:1.45}
-nav.toc h2{font-size:1.1rem;margin:0 0 .6rem;border:0;padding:0}
+nav.toc :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){font-size:1.1rem;margin:0 0 .6rem;border:0;padding:0}
 nav.toc ol{list-style:none;margin:0;padding:0}
 nav.toc ol ol{padding-left:1.1rem;margin:.15rem 0 .35rem}
 nav.toc li{margin:.12rem 0}
@@ -106,14 +113,14 @@ html[data-style="classic"]{scrollbar-color:var(--border) transparent}
 }
 /*! Heading icons: Tabler Icons, MIT licence */
 .emo-i{font-family:inherit} .emo-i .hi{width:.95em;height:.95em;vertical-align:-.13em}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) :is(h2,h3,h4) .emo-i .hi{filter:drop-shadow(0 0 3px currentColor)} }
-:root[data-theme="dark"] :is(h2,h3,h4) .emo-i .hi{filter:drop-shadow(0 0 3px currentColor)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) :is(:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4)) .emo-i .hi{filter:drop-shadow(0 0 3px currentColor)} }
+:root[data-theme="dark"] :is(:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4)) .emo-i .hi{filter:drop-shadow(0 0 3px currentColor)}
 html[data-style="classic"] .emo-i .hi{filter:none!important}
 
-:is(h2,nav.toc>ol>li>a) .emo-i{color:#008a7e} :is(h3,h4,nav.toc ol ol a) .emo-i{color:#1f9e00}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) :is(h2,nav.toc>ol>li>a) .emo-i{color:#2ee6d6}
-  :root:not([data-theme="light"]) :is(h3,h4,nav.toc ol ol a) .emo-i{color:#39ff14} }
-:root[data-theme="dark"] :is(h2,nav.toc>ol>li>a) .emo-i{color:#2ee6d6} :root[data-theme="dark"] :is(h3,h4,nav.toc ol ol a) .emo-i{color:#39ff14}
+:is(:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),nav.toc>ol>li>a) .emo-i{color:#008a7e} :is(:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4),nav.toc ol ol a) .emo-i{color:#1f9e00}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) :is(:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),nav.toc>ol>li>a) .emo-i{color:#2ee6d6}
+  :root:not([data-theme="light"]) :is(:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4),nav.toc ol ol a) .emo-i{color:#39ff14} }
+:root[data-theme="dark"] :is(:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),nav.toc>ol>li>a) .emo-i{color:#2ee6d6} :root[data-theme="dark"] :is(:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4),nav.toc ol ol a) .emo-i{color:#39ff14}
 html[data-style="classic"] .emo-i{color:inherit!important}
 @media print{ .emo-i .hi{filter:none!important} }
 
@@ -175,8 +182,8 @@ main{max-width:46rem;margin:0 auto}
   nav.toc{font-size:.95rem}
 }
 
-h2{font-size:clamp(1.4rem,3.6vw,1.85rem);line-height:1.2;margin:3rem 0 1rem;padding-top:.5rem;border-top:2px solid var(--rule)}
-h3{font-size:clamp(1.12rem,2.8vw,1.3rem);line-height:1.3;margin:2rem 0 .6rem}
+:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){font-size:clamp(1.4rem,3.6vw,1.85rem);line-height:1.2;margin:3rem 0 1rem;padding-top:.5rem;border-top:2px solid var(--rule)}
+:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)){font-size:clamp(1.12rem,2.8vw,1.3rem);line-height:1.3;margin:2rem 0 .6rem}
 .num{display:inline-block;min-width:2.4em;color:var(--muted)}
 p{margin:.65rem 0}
 ul,ol{padding-left:1.5rem}
@@ -270,7 +277,7 @@ figure:has(>.fig-desc){margin-bottom:0}
 
 aside.sim{border:2px solid var(--fig-a1);border-radius:6px;background:var(--fig-fill);padding:.8rem 1rem 1rem;margin:1.5rem 0;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.95rem;line-height:1.45}
-aside.sim h4{margin:0 0 .25rem;font-size:1.05rem;color:var(--heading-3)}
+aside.sim :is(h3,h4):where(.vd-sous-section,h4){margin:0 0 .25rem;font-size:1.05rem;color:var(--heading-3)}
 aside.sim .sim-what{margin:.15rem 0 .7rem;color:var(--muted)}
 aside.sim .sim-row{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:.25rem .7rem;align-items:center;margin:.6rem 0}
 aside.sim .sim-row > label{grid-column:1/-1;font-weight:600}
@@ -343,7 +350,7 @@ footer.site{border-top:2px solid var(--rule);margin-top:3rem;padding:1.2rem 1.25
   nav.toc a[aria-current]::after{content:none}
   main{max-width:none}
   section.chapter{break-before:page}
-  h2{border-top:0}
+  :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){border-top:0}
   figure,.box,table,pre{break-inside:avoid}
   .fig-scroll{border:0;overflow:visible}
   .fig-scroll svg{min-width:0}
@@ -353,10 +360,10 @@ footer.site{border-top:2px solid var(--rule);margin-top:3rem;padding:1.2rem 1.25
 
 .emo{display:inline-block;width:1.45em;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-weight:400;font-style:normal}
 
-h1{color:var(--heading)} h2{color:var(--heading-2)} h3{color:var(--heading-3)}
+h1:where(:not(.vd-chapitre)){color:var(--heading)} :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){color:var(--heading-2)} :is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)){color:var(--heading-3)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-h2{border-top:0;padding-top:.75rem}
-nav.toc h2{background:none}
+:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){border-top:0;padding-top:.75rem}
+nav.toc :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){background:none}
 .box-key{border-left-color:var(--bx-key)} .box-why{border-left-color:var(--bx-why)} .box-do{border-left-color:var(--bx-do)}
 .box-trap{border-left-color:var(--bx-trap)} .box-ex{border-left-color:var(--bx-ex)}
 /*! Orbitron, the title's font: Copyright 2018 The Orbitron Project Authors (github.com/theleagueof/orbitron),
@@ -466,17 +473,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 :root[data-theme="dark"] .titlepage h1{color:#fff;-webkit-text-stroke:3px #3b0764;paint-order:stroke fill;
   text-shadow:0 0 6px #a855f7,0 0 14px #9333ea,0 0 30px #7e22ce,0 0 52px #6b21a8}
 
-h2,h3,h4{font-family:"Orbitron",system-ui,"Segoe UI",sans-serif;letter-spacing:.02em;paint-order:stroke fill}
-h2{font-weight:700} h3,h4{font-weight:600}
-h2{color:#5a1e96;-webkit-text-stroke:2px #fff;text-shadow:0 0 5px rgb(90 30 150 / .2)}
-h3,h4{-webkit-text-stroke:2px #fff;text-shadow:0 0 5px rgb(8 122 85 / .28)}
+:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4){font-family:"Orbitron",system-ui,"Segoe UI",sans-serif;letter-spacing:.02em;paint-order:stroke fill}
+:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){font-weight:700} :is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4){font-weight:600}
+:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){color:#5a1e96;-webkit-text-stroke:2px #fff;text-shadow:0 0 5px rgb(90 30 150 / .2)}
+:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4){-webkit-text-stroke:2px #fff;text-shadow:0 0 5px rgb(8 122 85 / .28)}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) h2{color:#bf40ff;-webkit-text-stroke:2px #1e0533;text-shadow:0 0 6px rgb(191 64 255 / .7),0 0 16px rgb(176 38 255 / .4)}
-  :root:not([data-theme="light"]) h3,:root:not([data-theme="light"]) h4{-webkit-text-stroke:2px #052b1c;text-shadow:0 0 6px rgb(57 255 20 / .55),0 0 14px rgb(57 255 20 / .28)} }
-:root[data-theme="dark"] h2{color:#bf40ff;-webkit-text-stroke:2px #1e0533;text-shadow:0 0 6px rgb(191 64 255 / .7),0 0 16px rgb(176 38 255 / .4)}
-:root[data-theme="dark"] h3,:root[data-theme="dark"] h4{-webkit-text-stroke:2px #052b1c;text-shadow:0 0 6px rgb(57 255 20 / .55),0 0 14px rgb(57 255 20 / .28)}
-h2 .emo,h3 .emo,h4 .emo{-webkit-text-stroke:0;text-shadow:none}
-@media (forced-colors: active), (prefers-contrast: more), print{ h2,h3,h4{-webkit-text-stroke:0!important;text-shadow:none!important} }
+  :root:not([data-theme="light"]) :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){color:#bf40ff;-webkit-text-stroke:2px #1e0533;text-shadow:0 0 6px rgb(191 64 255 / .7),0 0 16px rgb(176 38 255 / .4)}
+  :root:not([data-theme="light"]) :is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:root:not([data-theme="light"]) :is(h3,h4):where(.vd-sous-section,h4){-webkit-text-stroke:2px #052b1c;text-shadow:0 0 6px rgb(57 255 20 / .55),0 0 14px rgb(57 255 20 / .28)} }
+:root[data-theme="dark"] :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){color:#bf40ff;-webkit-text-stroke:2px #1e0533;text-shadow:0 0 6px rgb(191 64 255 / .7),0 0 16px rgb(176 38 255 / .4)}
+:root[data-theme="dark"] :is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:root[data-theme="dark"] :is(h3,h4):where(.vd-sous-section,h4){-webkit-text-stroke:2px #052b1c;text-shadow:0 0 6px rgb(57 255 20 / .55),0 0 14px rgb(57 255 20 / .28)}
+:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)) .emo,:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)) .emo,:is(h3,h4):where(.vd-sous-section,h4) .emo{-webkit-text-stroke:0;text-shadow:none}
+@media (forced-colors: active), (prefers-contrast: more), print{ :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4){-webkit-text-stroke:0!important;text-shadow:none!important} }
 .titlepage h1::before,.titlepage h1::after{content:attr(data-text);content:attr(data-text) / "";
   position:absolute;inset:0;pointer-events:none;opacity:0;text-shadow:none}
 .titlepage h1::before{color:#ff4fd8}
@@ -524,14 +531,14 @@ html.rc-motion-off .anim-ctl{display:none!important}
 @keyframes glitch-b2{0%,100%{opacity:0;clip-path:inset(0 0 100% 0)}8%{opacity:.7;transform:translate(3px,0);clip-path:inset(48% 0 30% 0)}12%{opacity:.7;transform:translate(-2px,0);clip-path:inset(8% 0 76% 0)}15%{opacity:0}}
 
 @media (forced-colors: active){
-  h2{background:none;border-top:2px solid CanvasText}
+  :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){background:none;border-top:2px solid CanvasText}
   .titlepage h1{text-shadow:none!important;color:CanvasText!important;-webkit-text-stroke:0!important}
   .titlepage h1::before,.titlepage h1::after{display:none}
 }
 @media (prefers-contrast: more){ .titlepage h1{text-shadow:none!important} .titlepage h1::before,.titlepage h1::after{display:none} }
 @media print{ .titlepage h1{text-shadow:none!important;color:#000!important;animation:none!important} .titlepage h1::before,.titlepage h1::after{display:none} }
 @media print{
-  h1,h2,h3{color:#000} h2{background:none}
+  h1:where(:not(.vd-chapitre)),:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)){color:#000} :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){background:none}
   .box{border-left-color:#555!important}
 }
 
@@ -542,7 +549,7 @@ caption,figcaption,html:root:is(.rc-ragged,:not(.rc-ragged)) .rc-layout .rc-main
   @media (prefers-color-scheme: dark){ html:root[data-style="classic"]:not([data-theme="light"]){--bg:#111418;--text:#e6e8eb;--muted:#b4bbc6;--link:#8ab4f8;--rule:#3a414b;--code:#262c35;--border:#8a929e;--focus:#8ab4f8;--nav-bg:#171b21;--th:#262c35;--box-key:#18263a;--box-why:#2a261d;--box-do:#1b2a1f;--box-trap:#3a1f1f;--box-ex:#251f33;--rc-n-nav:#3ee8ff;--rc-n-find:#b59bff;--rc-n-view:#ff5ad1;--rc-n-sun:#ffc04a;--rc-n-moon:#9db8ff;--rc-n-text:#9cff57;--rc-n-link:#ff6b9a} }
   html:root[data-style="classic"][data-theme="dark"]{--bg:#111418;--text:#e6e8eb;--muted:#b4bbc6;--link:#8ab4f8;--rule:#3a414b;--code:#262c35;--border:#8a929e;--focus:#8ab4f8;--nav-bg:#171b21;--th:#262c35;--box-key:#18263a;--box-why:#2a261d;--box-do:#1b2a1f;--box-trap:#3a1f1f;--box-ex:#251f33;--rc-n-nav:#3ee8ff;--rc-n-find:#b59bff;--rc-n-view:#ff5ad1;--rc-n-sun:#ffc04a;--rc-n-moon:#9db8ff;--rc-n-text:#9cff57;--rc-n-link:#ff6b9a}
 }
-html:root[data-style="classic"] :is(h1,h2,h3,h4){font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:normal;
+html:root[data-style="classic"] :is(h1:where(:not(.vd-chapitre)),:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4)){font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:normal;
   color:var(--text);-webkit-text-stroke:0;text-shadow:none}
 html:root[data-style="classic"] .titlepage h1{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;
   letter-spacing:normal;color:var(--text);-webkit-text-stroke:0;text-shadow:none;animation:none}
@@ -724,20 +731,20 @@ html:root figure.fig-mermaid .mermaid :is(p,span,div,foreignObject){text-align:c
 html.rc-no-ex .ann-ex-off{display:block}
 html.rc-no-ex .ann-answers{display:none}
 
-html:root:not([data-style="classic"]) :is(h2,h3,h4),html:root:not([data-style="classic"]) .titlepage h1{-webkit-text-stroke:0}
-html:root:not([data-style="classic"]) h2{text-shadow:0 0 .08em rgb(122 0 230 / .35),0 0 .5em rgb(124 58 237 / .18)}
-html:root:not([data-style="classic"]) h3{color:#05603f}
-html:root:not([data-style="classic"]) :is(h3,h4){text-shadow:0 0 .08em rgb(8 122 85 / .35),0 0 .5em rgb(8 122 85 / .18)}
+html:root:not([data-style="classic"]) :is(:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4)),html:root:not([data-style="classic"]) .titlepage h1{-webkit-text-stroke:0}
+html:root:not([data-style="classic"]) :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){text-shadow:0 0 .08em rgb(122 0 230 / .35),0 0 .5em rgb(124 58 237 / .18)}
+html:root:not([data-style="classic"]) :is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)){color:#05603f}
+html:root:not([data-style="classic"]) :is(:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4)){text-shadow:0 0 .08em rgb(8 122 85 / .35),0 0 .5em rgb(8 122 85 / .18)}
 @media (prefers-color-scheme: dark){
-  html:root:not([data-style="classic"]):not([data-theme="light"]) h2{color:#c85cff;text-shadow:0 0 .08em rgb(191 64 255 / .9),0 0 .5em rgb(176 38 255 / .3)}
-  html:root:not([data-style="classic"]):not([data-theme="light"]) h3{color:var(--heading-3)}
-  html:root:not([data-style="classic"]):not([data-theme="light"]) :is(h3,h4){text-shadow:0 0 .08em rgb(57 255 20 / .85),0 0 .55em rgb(57 255 20 / .3)}
+  html:root:not([data-style="classic"]):not([data-theme="light"]) :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){color:#c85cff;text-shadow:0 0 .08em rgb(191 64 255 / .9),0 0 .5em rgb(176 38 255 / .3)}
+  html:root:not([data-style="classic"]):not([data-theme="light"]) :is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)){color:var(--heading-3)}
+  html:root:not([data-style="classic"]):not([data-theme="light"]) :is(:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4)){text-shadow:0 0 .08em rgb(57 255 20 / .85),0 0 .55em rgb(57 255 20 / .3)}
 }
-html:root:not([data-style="classic"])[data-theme="dark"] h2{color:#c85cff;text-shadow:0 0 .08em rgb(191 64 255 / .9),0 0 .5em rgb(176 38 255 / .3)}
-html:root:not([data-style="classic"])[data-theme="dark"] h3{color:var(--heading-3)}
-html:root:not([data-style="classic"])[data-theme="dark"] :is(h3,h4){text-shadow:0 0 .08em rgb(57 255 20 / .85),0 0 .55em rgb(57 255 20 / .3)}
-html:root :is(h2,h3,h4) .emo{text-shadow:none}
-@media (forced-colors: active), (prefers-contrast: more), print{ html:root :is(h2,h3,h4){text-shadow:none!important} }
+html:root:not([data-style="classic"])[data-theme="dark"] :is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)){color:#c85cff;text-shadow:0 0 .08em rgb(191 64 255 / .9),0 0 .5em rgb(176 38 255 / .3)}
+html:root:not([data-style="classic"])[data-theme="dark"] :is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)){color:var(--heading-3)}
+html:root:not([data-style="classic"])[data-theme="dark"] :is(:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4)){text-shadow:0 0 .08em rgb(57 255 20 / .85),0 0 .55em rgb(57 255 20 / .3)}
+html:root :is(:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4)) .emo{text-shadow:none}
+@media (forced-colors: active), (prefers-contrast: more), print{ html:root :is(:is(h1,h2):where(.vd-chapitre,h2:not(.vd-section)),:is(h2,h3):where(.vd-section,h3:not(.vd-sous-section)),:is(h3,h4):where(.vd-sous-section,h4)){text-shadow:none!important} }
 
 a.cite{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 

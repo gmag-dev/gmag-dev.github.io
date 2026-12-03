@@ -36,7 +36,7 @@
     if (e.target.closest("[data-toc-top]")) {
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("rc-motion-off");
       window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
-      var first = document.querySelector(".titlepage h1") || (local && document.querySelector("main h2")) || document.body;
+      var first = document.querySelector(".titlepage h1") || (local && document.querySelector(window.rcTitres(["chapitre"], "main "))) || document.body;
       if (!first.hasAttribute("tabindex")) first.setAttribute("tabindex", "-1");
       first.focus({ preventScroll: true });
       if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);

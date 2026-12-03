@@ -7,6 +7,8 @@
   if (!bar || !cfgEl) return;
   var C = JSON.parse(cfgEl.textContent), L = C.labels;
   var live = bar.querySelector(".rc-live[aria-live]");
+  // Titres par leur rôle (window.rcTitres, en tête de page) : la page unique et les pages de chapitre partagent ce script.
+  var titres = window.rcTitres, ROLES2 = ["chapitre", "section"], ROLES3 = ["chapitre", "section", "sous-section"], TITRES = titres(ROLES3);
   function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function say(t) { live.textContent = ""; setTimeout(function () { live.textContent = t; }, 30); }
@@ -428,8 +430,8 @@
       here.classList.toggle("rc-here-etroit", here.scrollWidth > here.clientWidth);
     };
     var hereLinks = {}, hereLink = null, hereProbe = document.getElementById("contenu") || document.querySelector("main");
-    Array.prototype.forEach.call(document.querySelectorAll("main h2[id], main h3[id], main section[id] > h2, main section[id] > h3"), function (h) {
-      var s = h.parentElement, u = s && s.matches("section[id]") && s.querySelector(":scope > h2, :scope > h3") === h ? s : h;
+    Array.prototype.forEach.call(document.querySelectorAll(titres(ROLES2, "main ", "[id]") + ", " + titres(ROLES2, "main section[id] > ")), function (h) {
+      var s = h.parentElement, u = s && s.matches("section[id]") && s.querySelector(titres(ROLES2, ":scope > ")) === h ? s : h;
       if (!hereHead.has(u)) { hereHead.set(u, h); hereUnits.push(u); }
     });
     if (toc) toc.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -475,7 +477,7 @@
   function inDemoted(el) { var s = el.closest("section[id]"); while (s) { if (demote.test(s.id)) return true; s = s.parentElement && s.parentElement.closest("section[id]"); } return false; }
   function sectionLabel(el) {
     var s = el.closest("section[id]");
-    while (s) { var h = s.querySelector(":scope > h2, :scope > h3, :scope > h4"); if (h) return headText(h); s = s.parentElement && s.parentElement.closest("section[id]"); }
+    while (s) { var h = s.querySelector(titres(ROLES3, ":scope > ")); if (h) return headText(h); s = s.parentElement && s.parentElement.closest("section[id]"); }
     return "";
   }
   function gPrepare() {
@@ -680,7 +682,7 @@
       bList = main.querySelectorAll("section[id]"); bI = 0;
     }
     while (bI < bList.length) {
-      var sec = bList[bI++], h = sec.querySelector(":scope > h2, :scope > h3, :scope > h4");
+      var sec = bList[bI++], h = sec.querySelector(titres(ROLES3, ":scope > "));
       if (h) {
         var c = sec.cloneNode(true);
         c.querySelectorAll("section, .back, .cb-copy, .cb-status, .rc-g-ctx, .rc-anchor").forEach(function (x) { x.remove(); });
@@ -782,7 +784,7 @@
     if (!r) return;
     closeRes();
     if (root.classList.contains("rc-gallery")) setGallery(false);
-    var el = document.getElementById(r.d.id), h = el.querySelector("h2, h3, h4");
+    var el = document.getElementById(r.d.id), h = el.querySelector(TITRES);
     history.replaceState(null, "", "#" + r.d.id);
     el.scrollIntoView({ block: "start" });
     if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
@@ -1119,7 +1121,7 @@
   
   function anchorTarget(el) {
     var p = el.parentElement;
-    if (/^H[234]$/.test(el.tagName) && p && p.tagName === "SECTION" && p.id && p.getAttribute("aria-labelledby") === el.id) return p.id;
+    if (el.matches(TITRES) && p && p.tagName === "SECTION" && p.id && p.getAttribute("aria-labelledby") === el.id) return p.id;
     return el.id;
   }
   
@@ -1159,7 +1161,7 @@
   }
   var NOT_CONTENT = "nav, .rc-bar, .rc-g-banner, .rc-gl-tip, .rc-kd";
   
-  slices(Array.prototype.slice.call(main.querySelectorAll("h2[id], h3[id], h4[id], figure[id], table[id]")), function (el) {
+  slices(Array.prototype.slice.call(main.querySelectorAll(titres(ROLES3, "", "[id]") + ", figure[id], table[id]")), function (el) {
     if (el.hasAttribute("data-rc-anchored") || el.closest(NOT_CONTENT) || (toc && toc.contains(el))) return;
     el.setAttribute("data-rc-anchored", "");
     var t = anchorTitle(el), b = document.createElement("button");
@@ -1168,7 +1170,7 @@
     b.setAttribute("aria-label", fmt(L.anchor, { t: t }));
     b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); permalink(b); });
     var cap = el.tagName === "FIGURE" ? el.querySelector("figcaption") : el.tagName === "TABLE" ? el.querySelector("caption") : null;
-    if (/^H[234]$/.test(el.tagName)) { el.appendChild(b); el.classList.add("rc-anchor-host"); }
+    if (el.matches(TITRES)) { el.appendChild(b); el.classList.add("rc-anchor-host"); }
     else if (cap) { cap.appendChild(b); (el.tagName === "TABLE" ? (el.closest(".table-wrap") || el) : el).classList.add("rc-anchor-host"); }
     else if (el.tagName === "FIGURE") { el.insertBefore(b, el.firstChild); el.classList.add("rc-anchor-host"); }
     else { el.parentNode.insertBefore(b, el); el.parentNode.classList.add("rc-anchor-host"); }
@@ -1176,7 +1178,7 @@
 
   
   function navHeads() {
-    return Array.prototype.filter.call(main.querySelectorAll("h2, h3"), function (h) {
+    return Array.prototype.filter.call(main.querySelectorAll(titres(ROLES2)), function (h) {
       return !h.closest(NOT_CONTENT) && !(toc && toc.contains(h)) && h.getClientRects().length > 0;
     });
   }
@@ -1195,7 +1197,7 @@
     var lim = window.innerHeight * 0.4, best = null;
     main.querySelectorAll(".rc-anchor-host > .rc-anchor").forEach(function (b) {
       var h = b.parentElement;
-      if (/^H[234]$/.test(h.tagName) && h.getClientRects().length && h.getBoundingClientRect().top < lim) best = b;
+      if (h.matches(TITRES) && h.getClientRects().length && h.getBoundingClientRect().top < lim) best = b;
     });
     if (best) permalink(best); else say(L.no_section);
   }

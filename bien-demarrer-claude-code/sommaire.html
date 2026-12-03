@@ -2,7 +2,7 @@
 <html data-sans-entree class="rc-motion-off" lang="fr" data-forme="web">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yy5FKvYU0synd9qmaP0CCeiJKBxOAXdQbpYJuP3CbaE=' 'sha256-ldbuJjw0mtaFCpe8EdZp3Se4SDOwIvKeLZ3pFs8ip30=' 'sha256-RCIeAo1jFBFIxCmUFQoqBSUr2B4K7ICMBdZzgY5qNLo=' 'sha256-u2YUaZbU9fEbpomsKwooLSc3ZdSuSKP6msmbUaZh3VE=' 'sha256-op3MJ1MoGmVeN4Yt3ekt+/j87xSPe57CQkHSPVpjkNw=' 'sha256-5VSE7fgtSdHEO0XJnRgDJ4wsT9vliNevQ62kweDc8fg=' 'sha256-akugYHFbZk/eHdv3UdjJwlxG9Oo+1WfbT344WpKqvMo=' 'sha256-wpXMIeiDwnWmFw2GMmHADhmb0XZsag3J0rFx5FLLuw0=' 'sha256-JPdMwmiDEWNSC0cp+QyvOp713E15L3wLQo1R2p9P+Ro='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yy5FKvYU0synd9qmaP0CCeiJKBxOAXdQbpYJuP3CbaE=' 'sha256-ldbuJjw0mtaFCpe8EdZp3Se4SDOwIvKeLZ3pFs8ip30=' 'sha256-jB9HIYXlo+YwKBvd0xr6P3OMhjjgnJuJFMwsKSotMjs=' 'sha256-u2YUaZbU9fEbpomsKwooLSc3ZdSuSKP6msmbUaZh3VE=' 'sha256-op3MJ1MoGmVeN4Yt3ekt+/j87xSPe57CQkHSPVpjkNw=' 'sha256-5VSE7fgtSdHEO0XJnRgDJ4wsT9vliNevQ62kweDc8fg=' 'sha256-akugYHFbZk/eHdv3UdjJwlxG9Oo+1WfbT344WpKqvMo=' 'sha256-wpXMIeiDwnWmFw2GMmHADhmb0XZsag3J0rFx5FLLuw0=' 'sha256-JPdMwmiDEWNSC0cp+QyvOp713E15L3wLQo1R2p9P+Ro='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script id="vd-systeme-script">(function () {
   "use strict";
   // Rangée système de la couverture et du sommaire. Animations : le HTML part avec la classe
@@ -86,7 +86,13 @@
 </script>
 <meta name="referrer" content="no-referrer">
 <script id="theme-default"> try{if(!localStorage.getItem("rc-theme-default")){if(!localStorage.getItem("rc-theme"))localStorage.setItem("rc-theme","dark");localStorage.setItem("rc-theme-default","dark")}}catch(e){}</script>
-<script id="rc-init">try{var o=localStorage.getItem("rc-dp");if(o!==null){if(o==="on"&&localStorage.getItem("rc-pages")===null)localStorage.setItem("rc-pages","2");localStorage.removeItem("rc-dp")}}catch(e){}try{var d=document.documentElement,t=localStorage.getItem("rc-theme"),z=parseInt(localStorage.getItem("rc-zoom"),10);if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(z>=80&&z<=160)d.style.fontSize=z+"%";if(localStorage.getItem("rc-nav")==="collapsed")d.classList.add("rc-nav-collapsed");if(localStorage.getItem("rc-justify")==="off")d.classList.add("rc-ragged");var m=parseInt(localStorage.getItem("rc-measure"),10);if(m>=34&&m<=100){d.classList.add("rc-measured");d.style.setProperty("--rc-measure",m>=100?"none":m+"rem")}}catch(e){}</script>
+<script id="rc-init">try{var o=localStorage.getItem("rc-dp");if(o!==null){if(o==="on"&&localStorage.getItem("rc-pages")===null)localStorage.setItem("rc-pages","2");localStorage.removeItem("rc-dp")}}catch(e){}try{var d=document.documentElement,t=localStorage.getItem("rc-theme"),z=parseInt(localStorage.getItem("rc-zoom"),10);if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(z>=80&&z<=160)d.style.fontSize=z+"%";if(localStorage.getItem("rc-nav")==="collapsed")d.classList.add("rc-nav-collapsed");if(localStorage.getItem("rc-justify")==="off")d.classList.add("rc-ragged");var m=parseInt(localStorage.getItem("rc-measure"),10);if(m>=34&&m<=100){d.classList.add("rc-measured");d.style.setProperty("--rc-measure",m>=100?"none":m+"rem")}}catch(e){}
+// Titres par leur rôle, et non par leur niveau : une page de chapitre porte son titre en h1, ses sections en h2 et leurs
+// sous-sections en h3, chacun avec la classe de son rôle (vd-chapitre, vd-section, vd-sous-section) ; la page unique les
+// garde en h2, h3 et h4, sans classe. rcTitres(rôles, avant, après) rend le sélecteur de ces rôles, chacun entouré de
+// avant et après (par exemple « main » et « [id] »).
+window.rcTitres=function(r,a,p){var f=window.rcTitres,d=f.d;if(d===undefined){d=!!document.querySelector(".vd-chapitre");if(document.readyState!=="loading")f.d=d}return r.map(function(x){return(a||"")+(d?".vd-"+x:"h"+{chapitre:2,section:3,"sous-section":4}[x])+(p||"")}).join(", ")};
+</script>
 <script id="rc-nv-init">try{if(localStorage.getItem("rc-nouveautes")==="seules")document.documentElement.classList.add("rc-new-only")}catch(e){}</script>
 <script id="rc-ex-init">try{if(localStorage.getItem("rc-exercises")==="off")document.documentElement.classList.add("rc-no-ex")}catch(e){}</script>
 <script id="style-init">try{if(localStorage.getItem("rc-style")==="classic")document.documentElement.setAttribute("data-style","classic")}catch(e){}</script>
@@ -145,7 +151,7 @@
 
 
 <title>Sommaire · Bien démarrer avec Claude Code</title>
-<link rel="stylesheet" href="ressources/style-5c0a6d278882.css">
+<link rel="stylesheet" href="ressources/style-33aa8c2982e8.css">
 <link rel="stylesheet" href="ressources/rc-style-3c2e27fda9e3.css" id="rc-style">
 <link rel="stylesheet" href="ressources/v3-icones-style-9dba96fec49e.css" id="v3-icones-style">
 <link rel="stylesheet" href="ressources/parallaxe-css-7444e2002f6a.css" id="parallaxe-css">
@@ -291,10 +297,10 @@ html.rc-motion-off *,html.rc-motion-off *::before,html.rc-motion-off *::after{an
 </details>
 <p class="anim-note" id="vd-animations-note" hidden><span>Votre système demande moins de mouvement : le décor reste immobile.</span></p>
 </div>
-<p class="vd-exercices"><svg class="hi" aria-hidden="true" focusable="false"><use href="#ti-download"/></svg><a href="fichiers-d-exercice-v3.7.0.zip" type="application/zip" download>Télécharger les fichiers d’exercice <small>(zip, 0,2 Mo)</small></a></p>
+<p class="vd-exercices"><svg class="hi" aria-hidden="true" focusable="false"><use href="#ti-download"/></svg><a href="fichiers-d-exercice-v3.8.0.zip" type="application/zip" download>Télécharger les fichiers d’exercice <small>(zip, 0,2 Mo)</small></a></p>
 </div>
 <h1>Bien démarrer avec Claude Code</h1>
-<p class="vd-description">Guide indépendant de bonnes pratiques pour bien démarrer avec Claude Code et progresser jusqu’à la pratique experte. Version 3.7.0.</p>
+<p class="vd-description">Guide indépendant de bonnes pratiques pour bien démarrer avec Claude Code et progresser jusqu’à la pratique experte. Version 3.8.0.</p>
 </header>
 <div class="layout">
 <main id="contenu" class="vd-page">
@@ -366,7 +372,7 @@ html.rc-motion-off *,html.rc-motion-off *::before,html.rc-motion-off *::after{an
 <footer class="site" id="pied" aria-labelledby="pied-titre">
 <div class="pied-in"><img class="pied-logo" alt="" width="56" height="56" decoding="async" hidden><p class="pied-titre" id="pied-titre">Bien démarrer avec Claude Code</p>
 <p class="pied-sous">Guide de bonnes pratiques et exercices, du premier jour à la pratique experte humaniste</p>
-<p class="pied-meta"><span>Autrice : Gabrielle Magnan</span><span class="pied-sep" aria-hidden="true"> · </span><span>Version : 3.7.0+publique.web · 2 décembre 2026</span><span class="pied-sep" aria-hidden="true"> · </span><span class="pied-edition">Édition publique</span></p>
+<p class="pied-meta"><span>Autrice : Gabrielle Magnan</span><span class="pied-sep" aria-hidden="true"> · </span><span>Version : 3.8.0+publique.web · 2 décembre 2026</span><span class="pied-sep" aria-hidden="true"> · </span><span class="pied-edition">Édition publique</span></p>
 <p class="pied-redaction">Texte de Gabrielle Magnan. Le fond vient de mes années d’expérience. Je l’ai rédigé, puis une IA l’a relu et amélioré, et a proposé des passages que j’ai validés. Les illustrations sont générées par une IA.</p>
 
 <p class="pied-contact"><a href="https://fr.tipeee.com/gmag-dev" target="_blank" rel="noopener noreferrer"><svg class="ico-marque ico-tip" focusable="false" aria-hidden="true"><use href="#ti-heart"/></svg>Soutenir ce guide sur Tipeee<span aria-hidden="true"> ↗</span><span class="sr-only"> (nouvel onglet)</span></a></p>

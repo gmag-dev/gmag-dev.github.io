@@ -228,7 +228,9 @@
   }
 
   
-  function heads() { return main.querySelectorAll("h2[id],h3[id],h4[id]"); }
+  // Titres par leur rôle (window.rcTitres, en tête de page), sur la page unique comme sur une page de chapitre.
+  var ROLES = ["chapitre", "section", "sous-section"], TITRES_ID = window.rcTitres(ROLES, "", "[id]");
+  function heads() { return main.querySelectorAll(TITRES_ID); }
   function headText(h) { var c = h.cloneNode(true); c.querySelectorAll(".rc-anchor,.rc-back-jump,.sr-only").forEach(function (x) { x.remove(); }); return c.textContent.replace(/\s+/g, " ").trim(); }
   function sectionOf(node) {
     var hs = heads(), best = null;
@@ -259,7 +261,7 @@
   }
 
   
-  var BLOCKS = "p,li,dd,dt,td,th,blockquote,figcaption,caption,h2,h3,h4,pre";
+  var BLOCKS = "p,li,dd,dt,td,th,blockquote,figcaption,caption," + window.rcTitres(ROLES) + ",pre";
   function blockOf(n) { var e = n.nodeType === 1 ? n : n.parentNode, b = e.closest(BLOCKS); return b && main.contains(b) ? b : main; }
   function skip(n) { return n.parentNode && n.parentNode.closest(".rc-back-jump,script,style,.rn-ann"); }
   function rangeText(r) {
