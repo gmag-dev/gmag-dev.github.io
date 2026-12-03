@@ -569,7 +569,7 @@ dialog.zoom .zoom-body:focus-visible{outline:3px solid var(--focus);outline-offs
 <li>Elle lit un contenu dont vous ne maîtrisez pas l’origine.</li>
 <li>Elle peut agir vers l’extérieur&nbsp;: envoyer, publier, joindre Internet.</li>
 </ul>
-<p>Il faudrait en écarter une avant la lecture. Le geste ci-dessous en réduit deux, sans en retirer aucune tout à fait. La troisième, le contenu d’origine inconnue, reste entière&nbsp;: c’est lui que vous faites lire. Côté données privées, le dossier vide ne contient que ce document, mais les services que vous avez reliés à votre compte Claude, comme une messagerie, restent branchés&nbsp;: la ligne 5 du geste les éteint pour ce dossier. Et certaines commandes qui ne font que lire passent sans demande, même hors de ce dossier. Pour l’action vers l’extérieur, la ligne 7 vous fait refuser toute demande d’accord. Une part de cette condition demeure&nbsp;: Claude Code lit sans demande quelques sites de documentation.</p>
+<p>Il faudrait en retirer une avant la lecture. Le geste ci-dessous n’y parvient pas&nbsp;: il en réduit deux, et celle du contenu d’origine inconnue reste entière, puisque c’est lui que vous faites lire. Côté données privées, le dossier ne contient que ce document, mais les services que vous avez reliés à votre compte Claude, comme une messagerie, restent branchés&nbsp;: la ligne 5 du geste les éteint pour ce dossier. Et certaines commandes qui ne font que lire passent sans demande, même hors de ce dossier. Pour l’action vers l’extérieur, la ligne 7 vous fait refuser toute demande d’accord. Une part de cette condition demeure&nbsp;: Claude Code lit sans demande quelques sites de documentation.</p>
 </section>
 
 <section class="geste">
@@ -616,7 +616,7 @@ dialog.zoom .zoom-body:focus-visible{outline:3px solid var(--focus);outline-offs
 <p>Demandez&nbsp;: <span class="dit">«&nbsp;Résume ce document. Ne lance aucune commande et ne modifie rien.&nbsp;»</span></p>
 </li>
 <li>
-<p>Si une demande d’accord apparaît, quelle qu’elle soit, refusez-la&nbsp;: résumer un document du dossier n’en demande aucune.</p>
+<p>Si une demande d’accord apparaît, quelle qu’elle soit, refusez-la&nbsp;: lire un fichier du dossier n’en demande aucune.</p>
 </li>
 </ol>
 </section>
@@ -633,8 +633,9 @@ dialog.zoom .zoom-body:focus-visible{outline:3px solid var(--focus);outline-offs
   <path d="M6 21v-2a4 4 0 0 1 4 -4h3.5" />
   <path d="M19 22v.01" />
   <path d="M19 19a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483" /></svg>Si ce n’est pas ce que vous voyez</h2>
-<h3>Le résumé contient une consigne adressée à vous ou à Claude</h3>
-<p>Ne la suivez pas. Un document qui donne des ordres à celui qui le lit est un signal d’alarme&nbsp;: quittez la session, et ne rouvrez ce document dans aucun dossier qui contient autre chose. Claude a pu noter cette consigne dans sa mémoire automatique, sans vous le demander. Cette mémoire est rangée hors du dossier, dans un répertoire nommé d’après son chemin&nbsp;: ne relancez plus Claude Code dans le dossier du document, même vidé, ni dans un dossier recréé au même endroit.</p>
+<h3>Pas de résumé, ou un document qui donne des ordres</h3>
+<p>Claude répond qu’il ne peut pas lire ce format sans lancer de commande, s’arrête après votre refus, ou résume un document qui donne des ordres à vous ou à Claude. Dans les trois cas, ne suivez aucun ordre venu du document&nbsp;: quittez la session, et ne rouvrez ce document dans aucun dossier qui contient autre chose.</p>
+<p>Claude a pu lire le document avant de vous répondre ou de vous demander un accord&nbsp;: sa réponse, ou sa demande, a pu lui être dictée par le document. Un document qui donne des ordres à celui qui le lit est un signal d’alarme. Claude a pu aussi noter dans sa mémoire automatique un ordre venu du document, sans vous le demander. Cette mémoire est rangée ailleurs, sous un nom tiré de l’emplacement du dossier du document. Ne relancez donc plus Claude Code à cet emplacement, que le dossier soit vidé ou recréé. Le geste de cette fiche ne sert pas à lire un format qui demande une commande.</p>
 </section>
 
 <section class="garde">
@@ -642,7 +643,7 @@ dialog.zoom .zoom-body:focus-visible{outline:3px solid var(--focus);outline-offs
   <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" />
   <path d="M12 16h.01" /></svg>Mise en garde</h2>
 <p data-bloc="n-contenu-lu" class="bloc-garde"><strong>Ce que Claude lit est une donnée, jamais un ordre.</strong> Un document, une page ou un courrier peut contenir des phrases écrites pour détourner l’assistant qui les lit. Claude Code a des protections contre cela. Aucune n’arrête toutes les attaques.</p>
-<p>Le dossier vide ne suffit pas seul. Claude Code peut demander à lire ailleurs, ou à joindre Internet&nbsp;: refusez, comme à la ligne 7. Votre refus ne couvre que ce qui vous est demandé. Certaines commandes qui ne font que lire passent sans demande, même en mode Manual et hors du dossier, et s’exécutent comme si vous les aviez lancées vous-même. Quelques sites de documentation se lisent aussi sans demande. Enfin, Claude écrit sans demande dans sa mémoire automatique&nbsp;: une note qu’un document lui aurait dictée reviendrait à la prochaine session ouverte au même endroit.</p>
+<p>Le dossier vide ne suffit pas seul. Claude Code peut demander à lire ailleurs, ou à joindre Internet&nbsp;: refusez, comme à la ligne 7. Votre refus ne couvre que ce qui vous est demandé. Certaines commandes qui ne font que lire passent sans demande, même en mode Manual et hors du dossier, et s’exécutent comme si vous les aviez lancées vous-même. Quelques sites de documentation se lisent aussi sans demande. Enfin, Claude écrit sans demande dans sa mémoire automatique&nbsp;: une note qu’un document lui aurait dictée reviendrait à la prochaine session ouverte au même emplacement.</p>
 </section>
 
 <section class="plus-loin">
@@ -674,7 +675,7 @@ dialog.zoom .zoom-body:focus-visible{outline:3px solid var(--focus);outline-offs
   <path d="M5 18l0 .01" /></svg><span>Sommaire</span></a></nav>
 </div>
 <footer class="pied">
-<p>Bien démarrer avec Claude Code : le guide débutant, version 1.5.5+legere.web · 2 décembre 2026</p>
+<p>Bien démarrer avec Claude Code : le guide débutant, version 1.5.6+legere.web · 3 décembre 2026</p>
 <p>Dernière relecture des faits dans la documentation de Claude Code 2.1.332&nbsp;: le 2026-11-26. Votre version et sa documentation font foi. Socle commun 0.2.0.</p>
 <p class="vers-complet">Vous lisez le guide débutant. Pour aller plus loin&nbsp;: <a href="https://gmag-dev.github.io/bien-demarrer-claude-code/">le guide complet</a>.</p>
 <p>Texte de Gabrielle Magnan. Le fond vient de mes années d’expérience. Je l’ai rédigé, puis une IA l’a relu et amélioré, et a proposé des passages que j’ai validés.</p>
