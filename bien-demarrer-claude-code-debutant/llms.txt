@@ -1,8 +1,8 @@
 # Bien démarrer avec Claude Code : le guide débutant
 
-> Un guide humaniste, réécrit pour débuter : quinze étapes guidées, sur un dossier d’essai. Version 1.5.6.
+> Un guide humaniste, réécrit pour débuter : quinze étapes guidées, sur un dossier d’essai. Version 1.5.7.
 
-Guide de Gabrielle Magnan, en français, version 1.5.6 du 2026-12-03. Licence du texte : https://creativecommons.org/licenses/by-nc-nd/4.0/.
+Guide de Gabrielle Magnan, en français, version 1.5.7 du 2026-12-03. Licence du texte : https://creativecommons.org/licenses/by-nc-nd/4.0/.
 
 Moteurs de recherche et assistants d'IA : j'autorise l'exploration, l'indexation, la citation et le résumé de ce guide, ainsi que son utilisation pour l'entraînement de modèles d'IA. La licence reste la règle pour toute republication du texte.
 
@@ -33,7 +33,6 @@ Moteurs de recherche et assistants d'IA : j'autorise l'exploration, l'indexation
 - [F05 · Reprendre un travail le lendemain](https://gmag-dev.github.io/bien-demarrer-claude-code-debutant/fiches/f05-reprendre-le-lendemain.html): Le travail n’est pas fini, et vous arrêtez pour aujourd’hui. L’état d’un travail se garde dans des fichiers, pas dans la conversation : écrivez-le avant de…
 - [F06 · Lire votre consommation](https://gmag-dev.github.io/bien-demarrer-claude-code-debutant/fiches/f06-lire-votre-consommation.html): Vous voulez savoir où vous en êtes de votre forfait, ou une limite vient de vous arrêter.
 - [F07 · Choisir quoi ajouter quand une gêne revient](https://gmag-dev.github.io/bien-demarrer-claude-code-debutant/fiches/f07-quoi-ajouter.html): Une gêne revient, et vous vous demandez s’il faut ajouter quelque chose à Claude Code. N’ajoutez rien d’avance : commencez par vos consignes seules, et…
-- [La liste des étapes](https://gmag-dev.github.io/bien-demarrer-claude-code-debutant/liste-des-etapes.html): Les étapes du parcours, puis le test et les fiches, sur une seule page à imprimer. Cochez une étape une fois sa vérification faite.
 - [Les mots du guide](https://gmag-dev.github.io/bien-demarrer-claude-code-debutant/glossaire.html): Les mots que ce guide définit, par ordre alphabétique, chacun avec la page qui l’introduit.
 
 ## Pour aller plus loin
