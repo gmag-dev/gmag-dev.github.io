@@ -1,25 +1,126 @@
-/* Page d'accueil du domaine (question 113.A, 2026-11-26) : jetons repris de la couverture du guide complet. */
-:root{--fond:#f7f9fc;--surface:#ffffff;--texte:#0d1520;--discret:#4a5a6e;--filet:#d3dce8;--lien:#0b5cad;--focus:#b0138a;--accent:#00596b;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--fond:#0a0e14;--surface:#0f141c;--texte:#e6edf3;--discret:#9fb0c3;--filet:#253041;--lien:#7cc7ff;--focus:#ff4fd8;--accent:#4fd1e8}}
+/* Page d'accueil du domaine, version « vitrine allégée » : ciel, ville et néons de la couverture du guide complet,
+   dessinés en CSS, sans image de fond, sans animation ni script. Aperçu du guide complet en AVIF, avec repli PNG par <picture>
+   pour les navigateurs qui ne lisent pas l'AVIF. Cette feuille ne porte ni version ni date de guide. */
+:root{
+  --fond:#f5f3fa;--surface:#ffffff;--texte:#140c2b;--discret:#4d4563;--filet:#cfc7e4;--filet-fort:#7a6fa0;
+  --lien:#0b5cad;--focus:#b0138a;--accent:#5b21b6;--bouton:#4c1d95;--sur-bouton:#ffffff;--bouton-survol:#5b21b6;
+  --ciel1:#e7e3f6;--ciel2:#efe6f5;--ciel3:#fff3ea;--titre:#1d0f3d;--lueur:transparent;
+  --lune:#fffaf2;--lune-o:#efe3da;--etoile:transparent;--ville1:#d8d0ed;--ville2:#cbc2e5;
+  --fenetre1:#f3c3e8;--fenetre2:#b3ebf5;--fenetre3:#fae1b6;
+  --nuit1:#0f0622;--coche:#00596b;--encadre:#efeaf8;--encadre-filet:#b0138a;
+  color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{
+  --fond:#0a0816;--surface:#130f24;--texte:#ece8f8;--discret:#b3aacb;--filet:#3a2f5c;--filet-fort:#8d80b8;
+  --lien:#7cc7ff;--focus:#ff4fd8;--accent:#3ee8ff;--bouton:#3ee8ff;--sur-bouton:#0a0816;--bouton-survol:#8ff3ff;
+  --ciel1:#05020f;--ciel2:#170a30;--ciel3:#33124a;--titre:#f3ecff;--lueur:rgb(181 120 255 / .6);
+  --lune:#e8dcff;--lune-o:#a993d6;--etoile:#c9d4ff;--ville1:#140a29;--ville2:#27194b;
+  --fenetre1:#ff4fd8;--fenetre2:#3ee8ff;--fenetre3:#ffb347;
+  --coche:#3ee8ff;--encadre:#160f2b;--encadre-filet:#ff4fd8}}
 *{box-sizing:border-box}
 html{background:var(--fond)}
 body{margin:0;background:var(--fond);color:var(--texte);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.0625rem;line-height:1.6}
-main{width:min(46rem,100% - 2rem);margin:0 auto;padding:clamp(1.5rem,6vw,4rem) 0 2rem}
-.sur-titre{margin:0 0 .5rem;color:var(--accent);font-weight:600;font-size:.95rem;letter-spacing:.02em}
-h1{margin:0 0 1rem;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.15}
-.chapo{margin:0 0 2rem;color:var(--discret);font-size:1.1rem}
-.guides{list-style:none;margin:0 0 2.5rem;padding:0;display:grid;gap:1rem}
-@media (min-width:40rem){.guides{grid-template-columns:1fr 1fr}}
-.guide{display:flex;flex-direction:column;gap:.5rem;height:100%;min-height:48px;padding:1.25rem 1.25rem 1.1rem;border:1px solid var(--filet);border-radius:.75rem;background:var(--surface);color:var(--texte);text-decoration:none}
-.guide:hover{border-color:var(--lien)}
-.guide:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.nom{font-size:1.3rem;font-weight:700}
-.desc{color:var(--discret);flex:1}
-.aller{color:var(--lien);font-weight:600}
-footer{border-top:1px solid var(--filet);padding-top:1rem;color:var(--discret);font-size:.95rem}
-footer p{margin:.25rem 0}
 a{color:var(--lien)}
 a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-/* Lien seul sur sa ligne : cible de 48 px. Un lien pris dans une phrase garde la hauteur de ligne (WCAG 2.5.8, exception « en ligne ») ; en bloc, il écartait les lignes de la phrase. */
+
+/* Ciel : dégradé de la couverture, étoiles et lune en CSS, ville en silhouette au pied.
+   Les étoiles restent hors du texte : une bande en haut, une autre juste au-dessus de la ville. */
+.ciel{position:relative;overflow:hidden;padding:3.5rem 0 7rem;
+  background:
+    radial-gradient(1.5px 1.5px at 8% 4%,var(--etoile) 50%,transparent 60%),
+    radial-gradient(1px 1px at 19% 7%,var(--etoile) 50%,transparent 60%),
+    radial-gradient(1.5px 1.5px at 33% 3%,var(--etoile) 50%,transparent 60%),
+    radial-gradient(1px 1px at 47% 6%,var(--etoile) 50%,transparent 60%),
+    radial-gradient(1.5px 1.5px at 58% 2.5%,var(--etoile) 50%,transparent 60%),
+    radial-gradient(1px 1px at 71% 5%,var(--etoile) 50%,transparent 60%),
+    radial-gradient(1.5px 1.5px at 84% 8%,var(--etoile) 50%,transparent 60%),
+    radial-gradient(1px 1px at 12% 86%,var(--etoile) 50%,transparent 60%),
+    radial-gradient(1.5px 1.5px at 38% 88%,var(--etoile) 50%,transparent 60%),
+    radial-gradient(1px 1px at 66% 85%,var(--etoile) 50%,transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 87%,var(--etoile) 50%,transparent 60%),
+    linear-gradient(180deg,var(--ciel1) 0%,var(--ciel2) 55%,var(--ciel3) 100%)}
+.ciel::before{content:"";position:absolute;top:.9rem;right:max(1rem,calc((100% - 64rem)/2));width:2.25rem;height:2.25rem;border-radius:50%;
+  background:radial-gradient(circle at 34% 40%,var(--lune-o) 0 12%,transparent 13%),radial-gradient(circle at 64% 64%,var(--lune-o) 0 9%,transparent 10%),var(--lune);
+  box-shadow:0 0 1.5rem var(--lueur)}
+.ciel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5rem;pointer-events:none;
+  background:
+    linear-gradient(var(--fenetre1) 0 0) 6% 52%/.4rem .4rem no-repeat,
+    linear-gradient(var(--fenetre2) 0 0) 21% 40%/.4rem .4rem no-repeat,
+    linear-gradient(var(--fenetre3) 0 0) 23.5% 64%/.4rem .4rem no-repeat,
+    linear-gradient(var(--fenetre1) 0 0) 44% 58%/.4rem .4rem no-repeat,
+    linear-gradient(var(--fenetre2) 0 0) 62% 30%/.4rem .4rem no-repeat,
+    linear-gradient(var(--fenetre3) 0 0) 78% 50%/.4rem .4rem no-repeat,
+    linear-gradient(var(--fenetre2) 0 0) 93% 46%/.4rem .4rem no-repeat,
+    linear-gradient(var(--ville1) 0 0) 0 100%/11% 62% no-repeat,
+    linear-gradient(var(--ville2) 0 0) 10% 100%/8% 88% no-repeat,
+    linear-gradient(var(--ville1) 0 0) 20% 100%/9% 72% no-repeat,
+    linear-gradient(var(--ville2) 0 0) 30% 100%/7% 48% no-repeat,
+    linear-gradient(var(--ville1) 0 0) 40% 100%/10% 66% no-repeat,
+    linear-gradient(var(--ville2) 0 0) 52% 100%/6% 92% no-repeat,
+    linear-gradient(var(--ville1) 0 0) 61% 100%/9% 56% no-repeat,
+    linear-gradient(var(--ville2) 0 0) 71% 100%/8% 78% no-repeat,
+    linear-gradient(var(--ville1) 0 0) 81% 100%/10% 60% no-repeat,
+    linear-gradient(var(--ville2) 0 0) 91% 100%/7% 84% no-repeat,
+    linear-gradient(var(--ville1) 0 0) 100% 100%/8% 54% no-repeat}
+.ciel-int,main,.pied-int{width:min(64rem,100% - 2rem);margin:0 auto}
+.ciel-int{position:relative;max-width:46rem;margin-left:max(1rem,calc((100% - 64rem)/2))}
+.sur-titre{margin:0 0 .5rem;color:var(--accent);font-weight:700;font-size:.95rem;letter-spacing:.03em}
+h1{margin:0 0 1rem;color:var(--titre);font-size:clamp(2.1rem,6.5vw,3.6rem);font-weight:800;line-height:1.1;letter-spacing:-.01em;text-shadow:0 0 .45em var(--lueur)}
+/* Curseur du terminal, comme sur la couverture : fixe, sans clignotement. */
+h1::after{content:"";display:inline-block;width:.45em;height:.85em;margin-left:.1em;vertical-align:-.06em;background:currentColor;box-shadow:0 0 .4em var(--lueur)}
+.insecable{white-space:nowrap}
+.chapo{margin:0;color:var(--texte);font-size:1.15rem;max-width:40rem}
+
+/* Bandeau de confiance : posé à cheval sur la ville. */
+main{position:relative;margin-top:-2.5rem;padding-bottom:2rem}
+.confiance{margin:0 0 2rem;padding:1rem 1.25rem;border:1px solid var(--filet);border-radius:.75rem;background:var(--surface)}
+.confiance ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.5rem}
+.confiance li{display:flex;align-items:center;gap:.4rem;font-weight:600}
+.coche{flex:none;width:1.15em;height:1.15em;fill:none;stroke:var(--coche);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.confiance .nota{margin:.5rem 0 0;color:var(--discret);font-size:.95rem}
+
+.guides{list-style:none;margin:0 0 2rem;padding:0;display:grid;gap:1.25rem}
+@media (min-width:44rem){.guides{grid-template-columns:1fr 1fr}}
+.guide{position:relative;display:flex;flex-direction:column;border:1px solid var(--filet);border-radius:.75rem;background:var(--surface)}
+.guide:hover{border-color:var(--filet-fort)}
+.media{aspect-ratio:1200/630;border-radius:calc(.75rem - 1px) calc(.75rem - 1px) 0 0;overflow:hidden;background:var(--nuit1)}
+.media picture{display:block;height:100%}
+.media img{display:block;width:100%;height:100%;object-fit:cover}
+/* Débutant : pas d'image d'aperçu ; son logo sur un ciel de nuit en CSS, assorti à l'aperçu du guide complet. */
+.media-debutant{position:relative;
+  background:
+    radial-gradient(1.5px 1.5px at 14% 20%,#c9d4ff 50%,transparent 60%),
+    radial-gradient(1px 1px at 27% 62%,#c9d4ff 50%,transparent 60%),
+    radial-gradient(1.5px 1.5px at 76% 18%,#c9d4ff 50%,transparent 60%),
+    radial-gradient(1px 1px at 88% 58%,#c9d4ff 50%,transparent 60%),
+    radial-gradient(ellipse 45% 55% at 50% 52%,rgb(124 58 237 / .45),transparent 70%),
+    linear-gradient(180deg,#05020f,#170a30 60%,#33124a)}
+.media-debutant img{position:absolute;inset:0;margin:auto;width:auto;height:62%;object-fit:contain;filter:drop-shadow(0 0 .9rem rgb(62 232 255 / .35))}
+.corps{display:flex;flex-direction:column;flex:1;padding:1.1rem 1.25rem 1.25rem}
+.corps p{margin:0 0 .6rem}
+.nom{margin:0 0 .5rem;font-size:1.4rem;line-height:1.25}
+.desc{color:var(--discret)}
+.pour-qui strong{color:var(--accent)}
+.maj{color:var(--discret);font-size:.95rem}
+.corps .aller{margin:auto 0 0;padding-top:.5rem}
+/* Carte entière cliquable : le bouton « Ouvrir » s'étend sur la carte (::after). */
+.aller a{display:inline-flex;align-items:center;gap:.35em;min-height:48px;padding:.6rem 1rem;border:2px solid transparent;border-radius:.5rem;background:var(--bouton);color:var(--sur-bouton);font-weight:700;text-decoration:none}
+.guide:hover .aller a{background:var(--bouton-survol)}
+.aller a::after{content:"";position:absolute;inset:0;border-radius:.75rem}
+.aller a:focus-visible{outline:none}
+.aller a:focus-visible::after{outline:3px solid var(--focus);outline-offset:3px}
+
+.choix{margin:0 0 1rem;padding:1.1rem 1.25rem;border-left:4px solid var(--encadre-filet);border-radius:0 .75rem .75rem 0;background:var(--encadre)}
+.choix h2{margin:0 0 .5rem;font-size:1.2rem}
+.choix dl{margin:0}
+.choix dt{font-weight:700}
+.choix dd{margin:0 0 .6rem}
+.choix dd:last-child{margin-bottom:0}
+
+footer{border-top:1px solid var(--filet);padding:1rem 0 2rem;color:var(--discret);font-size:.95rem}
+footer p{margin:.25rem 0}
+/* Lien seul sur sa ligne : cible de 48 px. Un lien pris dans une phrase garde la hauteur de ligne (WCAG 2.5.8, exception « en ligne »). */
 footer .seul{display:inline-block;padding:.6rem 0;min-height:48px}
-@media (prefers-reduced-motion:no-preference){.guide{transition:border-color .15s}}
+
+@media (prefers-reduced-motion:no-preference){.guide,.aller a{transition:border-color .15s,background-color .15s}}
+@media (prefers-contrast:more){:root{--lueur:transparent;--filet:var(--filet-fort)}}
+@media (forced-colors:active){.ciel{background:Canvas}.ciel::before,.ciel::after,h1::after{display:none}.coche{stroke:CanvasText}.choix{border:1px solid CanvasText;border-left-width:4px}}
