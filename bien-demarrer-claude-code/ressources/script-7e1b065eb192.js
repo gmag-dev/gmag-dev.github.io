@@ -2,8 +2,10 @@
 (function () {
   var nav = document.getElementById("toc"), title = document.getElementById("toc-title");
   if (!nav || !title) return;
-  // Page de chapitre, panneau propre à la page : une seule entrée, rien à replier ; le bouton du
-  // haut prend le libellé et le nom que donne la page (« Haut du chapitre »).
+  // Page de chapitre : le panneau est le sommaire complet, toujours déplié, sans « Tout déplier »,
+  // « Tout replier » ni bouton de repli (interface de chapitre, qui tient pour ces boutons) ; le
+  // bouton du haut, seul dans la barre, prend le libellé et le nom que donne la page (« Haut du
+  // chapitre »). La page unique garde ses replis.
   var haut = nav.getAttribute("data-toc-haut"), local = !!haut;
   var items = local ? [] : [].slice.call(nav.querySelectorAll(":scope > ol > li")).filter(function (li) { return li.querySelector(":scope > ol"); });
   function set(li, open) {
@@ -56,5 +58,6 @@
   }
   new MutationObserver(function () { if (folded) follow(); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
   
-  if (window.matchMedia("(max-width:47.99rem)").matches) { folded = true; follow(); }
+  // Le sommaire part déplié sur tout écran, page unique comprise : complet dès qu'il s'ouvre ;
+  // « Tout replier » reste à la main de la personne.
 })();

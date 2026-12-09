@@ -62,6 +62,9 @@
     var href = a.getAttribute("href"), id = decodeURIComponent(href.slice(1)), t = id && document.getElementById(id);
     if (!t) return;
     if (a.closest("nav.toc, .rc-bar, .rc-opts, .rc-g-banner, .rc-g-ctx") || a.classList.contains("skip")) return;   
+    // Un lien vers le sommaire (#toc) n'est pas un saut dans le texte : le script de lecture ouvre
+    // le panneau sur place, sans ancre ni retour à proposer.
+    if (t.matches("nav.toc")) return;
     e.preventDefault();
     stack.push({ y: window.scrollY, from: a, top: a.getBoundingClientRect().top, to: arrival(t) });
     if (stack.length > 20) stack.shift();

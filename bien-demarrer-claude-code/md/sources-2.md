@@ -1,4 +1,4 @@
-> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.8.0 : « Sources », partie 2 sur 2.
+> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.9.0 : « Sources », partie 2 sur 2.
 >
 > - Reprise : ce morceau poursuit une liste du morceau précédent, coupée entre deux entrées
 > - Précédent : [Sources (partie 1 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/sources-1.md)
@@ -73,7 +73,7 @@ Bien démarrer avec Claude Code
 
 Guide de bonnes pratiques et exercices, du premier jour à la pratique experte humaniste
 
-Autrice : Gabrielle Magnan · Version : 3.8.0+publique.web · 2 décembre 2026 · Édition publique
+Autrice : Gabrielle Magnan · Version : 3.9.0+publique.web · 5 décembre 2026 · Édition publique
 
 Texte de Gabrielle Magnan. Le fond vient de mes années d’expérience. Je l’ai rédigé, puis une IA l’a relu et amélioré, et a proposé des passages que j’ai validés. Les illustrations sont générées par une IA.
 

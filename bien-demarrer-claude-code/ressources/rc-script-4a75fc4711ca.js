@@ -356,17 +356,38 @@
     else root.classList.toggle("rc-nav-open", open);
     navSync();
   }
+  // Le sommaire s'ouvre en montrant l'entrée en cours (la page, sur une page de chapitre, dont le
+  // panneau est le sommaire complet) : défilement interne du panneau, toujours instantané, sans
+  // bouger la page ; avec focus, le focus va à cette entrée.
+  function navShow(focus) {
+    if (!toc) return;
+    var a = toc.querySelector('a[aria-current="page"]') || toc.querySelector("a[aria-current]") || (focus && toc.querySelector("a"));
+    if (!a) return;
+    var t = toc.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.top < t.top || r.bottom > t.bottom) toc.scrollTop += Math.round(r.top - t.top - (t.height - r.height) / 2);
+    if (focus) a.focus({ preventScroll: true });
+  }
   if (toc && tg) {
     tg.addEventListener("click", function () {
       setNav(!navOpen());
-      if (navOpen() && !wide.matches) { var a = toc.querySelector("a[aria-current]") || toc.querySelector("a"); if (a) a.focus(); }
+      if (navOpen()) navShow(!wide.matches);
     });
     toc.addEventListener("click", function (e) {
       if (e.target.closest("a")) { if (root.classList.contains("rc-gallery")) setGallery(false); if (!wide.matches) setNav(false); }
     });
-    document.addEventListener("click", function (e) { if (e.target.closest('a[href="#' + C.toc + '"]')) setNav(true); });
+    // Un lien « Sommaire » (#toc) ouvre le panneau sur place, sans saut de la page.
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest('a[href="#' + C.toc + '"]')) return;
+      e.preventDefault();
+      setNav(true);
+      navShow(true);
+    });
     if (wide.addEventListener) wide.addEventListener("change", navSync); else wide.addListener(navSync);
     navSync();
+    // Arrivée par une adresse en #toc (« Lire chapitre par chapitre ») : panneau ouvert, entrée
+    // en cours sous le focus ; sinon, panneau ouvert, il montre l'entrée en cours.
+    if (location.hash === "#" + C.toc) { setNav(true); navShow(true); }
+    else if (navOpen()) navShow(false);
   }
 
   
