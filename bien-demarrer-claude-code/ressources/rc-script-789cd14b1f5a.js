@@ -731,8 +731,127 @@
   }
   
   
+  var gSrc = main.getAttribute("data-recherche"), gIdx = null, gBusy = false;
+  var gOut = !!gSrc && (location.protocol === "file:" || !window.fetch), gTotal = 0, gMax = 20, gKey = "rc-q-suite";
+  var gHere = location.pathname.split("/").pop();
+  try { gHere = decodeURIComponent(gHere); } catch (e) {}
+  if (!/\.html$/.test(gHere)) gHere = (gHere || "index") + ".html";
+  function gNorm(s) {
+    return norm(s).replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/ß/g, "ss").replace(/ø/g, "o").replace(/ł/g, "l").replace(/đ/g, "d").replace(/\u00ad/g, "");
+  }
+  function gToks(q) {
+    return gNorm(q).split(/[^a-z0-9_-]+/).map(function (t) { return t.replace(/^[-_]+|[-_]+$/g, ""); })
+      .filter(function (t, i, a) { return t.length > 1 && a.indexOf(t) === i; }).slice(0, 24);
+  }
+  function gTake(d) {
+    gIdx = { s: d.sources, d: d.documents, m: d.mots.split(" "), l: d.listes.split(" "), p: [] };
+    gIdx.t = gIdx.d.map(function (x) { return gNorm(x[2]); });
+  }
+  function gList(i) {
+    if (!gIdx.p[i]) {
+      var rx = /([0-9a-z]+)([,A-E])/g, m, at = 0, out = [];
+      while ((m = rx.exec(gIdx.l[i]))) { at += parseInt(m[1], 36); out.push([at, m[2] === "," ? 1 : m[2].charCodeAt(0) - 63]); }
+      gIdx.p[i] = out;
+    }
+    return gIdx.p[i];
+  }
+  function gLoad() {
+    if (!gSrc || gIdx || gBusy || location.protocol === "file:" || !window.fetch) return;
+    gBusy = true; gOut = false;
+    var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    fetch(gSrc, { credentials: "same-origin", cache: "force-cache", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(gTake)
+      .catch(function () { gIdx = null; gOut = true; })
+      .then(function () {
+        clearTimeout(t); gBusy = false;
+        if (inp.value.trim() && document.activeElement === inp) render(inp.value);
+      });
+  }
+  // Un mot au singulier ou au pluriel reste le même mot.
+  function gSame(a, b) { return a === b || a + "s" === b || b + "s" === a || a + "x" === b || b + "x" === a; }
+  function gFind(t) {
+    var found = new Map(), max = t.length >= 8 ? 2 : t.length >= 4 ? 1 : 0;
+    gIdx.m.forEach(function (w, i) {
+      if (w.indexOf(t) < 0) return;
+      gList(i).forEach(function (p) {
+        var h = found.get(p[0]);
+        if (!h) found.set(p[0], h = { n: 0, w: null, e: false, v: false });
+        h.n += p[1]; if (w === t) h.e = true; if (gSame(w, t)) h.v = true;
+      });
+    });
+    for (var far = 1; far <= max; far++) {
+      var more = new Map();
+      gIdx.m.forEach(function (w, i) {
+        if (w.length < 4 || w.indexOf(t) >= 0 || !near(t, w, far)) return;
+        gList(i).forEach(function (p) {
+          if (found.has(p[0])) return;
+          var h = more.get(p[0]);
+          var v = gSame(w, t);
+          if (!h || v && !h.v || v === h.v && p[1] > h.n) more.set(p[0], { n: p[1], w: w, e: false, v: v });
+        });
+      });
+      more.forEach(function (h, k) { found.set(k, h); });
+    }
+    return found;
+  }
+  function gSearch(q) {
+    var ph = gNorm(q).replace(/\s+/g, " ").trim(), num = /^(?:l[’'e] ?)?(annexe|chap(?:itre)?) ([a-z]|\d+)\.?$/.exec(ph);
+    if (num) q = ph = (num[1] === "annexe" ? "annexe " : "chapitre ") + num[2];
+    var toks = gToks(q), all = gIdx.d.length, kept = {}, out = [];
+    var maps = toks.map(gFind);
+    gTotal = 0;
+    if (ph.length < 2) return [];
+    if (!docs || bList) build();
+    var here = {};
+    docs.forEach(function (d) { here[d.id] = d; });
+    if (num) num = (num[1] === "annexe" ? "annexe " : "") + num[2] + ". ";
+    for (var k = 0; k < all; k++) {
+      var nt = gIdx.t[k], score = 0, fit = true;
+      for (var j = 0; j < toks.length && fit; j++) {
+        var h = maps[j].get(k);
+        if (!h) { fit = false; break; }
+        var rare = 1 + Math.log(all / maps[j].size) / Math.log(all);
+        score += rare * (h.w === null
+          ? (nt.indexOf(toks[j]) >= 0 ? 10 : 0) + 3 + Math.min(5, h.n - 1) + (h.e ? 2 : 0)
+          : (nt.indexOf(h.w) >= 0 ? 8 : 2) + Math.min(4, h.n - 1));
+      }
+      if (!fit) continue;
+      var bare = nt.replace(/^(?:annexe )?(?:\d+|[a-z])\.(?:\d+(?:\.\d+)*)? +/, "");
+      if (nt === ph || bare === ph) score += 40; else if (nt.indexOf(ph) === 0 || bare.indexOf(ph) === 0) score += 25; else if (toks.length > 1 && nt.indexOf(ph) >= 0) score += 20;
+      if (!toks.length && !score) continue;
+      var x = gIdx.d[k], src = gIdx.s[x[0]], id = x[1], own = src[0] === gHere;
+      var near0 = id && (own || src[2] === 0) && document.getElementById(id);
+      if (id && demote.test(id)) score = score / 3;
+      if (own) score *= 1.1;
+      // Le mot tapé passe avant un mot qui le contient, puis avant un mot voisin.
+      var hs = maps.map(function (m) { return m.get(k); }), ex = hs.every(function (h) { return h.e; });
+      hs.forEach(function (h) { score += h.v ? 2000 : h.w === null ? 1000 : 0; });
+      if (num && nt.indexOf(num) === 0) score += 5000;
+      toks.forEach(function (t, n) { var w = maps[n].get(k).w; if (w) kept[w] = 1; });
+      out.push({ k: k, ex: ex, score: score, a: src[2] === 0, u: near0 ? "" : src[0] + (id ? "#" + id : ""), d: near0 && here[id] || { id: id, title: x[2], text: x[3] },
+        s: own ? L.q_here : src[2] === 2 ? fmt(L.q_file, { d: src[1] }) : src[1] === x[2] ? "" : src[1] });
+    }
+    out.sort(function (a, b) { return b.score - a.score || a.k - b.k; });
+    gTotal = out.length;
+    // Une section qui porte les mots tels quels figure toujours parmi les résultats montrés.
+    var first = out.findIndex(function (r) { return r.ex; });
+    if (first >= gMax) out.splice(2, 0, out.splice(first, 1)[0]);
+    out = out.slice(0, gMax);
+    var seek = toks.concat(Object.keys(kept));
+    out.forEach(function (r) {
+      var v = r.d.nx || norm(r.d.text);
+      r.hit = null;
+      for (var n = 0; n < seek.length && !r.hit; n++) { var p = v.indexOf(seek[n]); if (p >= 0) r.hit = { pos: p, len: seek[n].length }; }
+    });
+    if (out.length) sTerms = toks.map(function (t) { return { t: t, w: false }; })
+      .concat(Object.keys(kept).map(function (w) { return { t: w, w: true }; }));
+    return out;
+  }
+
   var sTerms = [];
   function search(q) {
+    if (gIdx) { sTerms = []; return gSearch(q); }
     if (!docs || bList) build();
     sTerms = [];
     var toks = norm(q).split(/[^a-z0-9'_-]+/).filter(function (t) { return t.length > 1; });
@@ -786,11 +905,18 @@
     if (!q.trim()) { res.innerHTML = ""; closeRes(); cnt.textContent = ""; fClear(); return; }
     fSet(sTerms);
     if (quiet) return;
-    res.innerHTML = items.length
-      ? items.map(function (r, i) { return '<li role="option" id="rc-q-o' + i + '" aria-selected="false"><span class="rc-q-t">' + esc(r.d.title) + '</span><span class="rc-q-s">' + snip(r) + "</span></li>"; }).join("")
-      : '<li class="rc-q-none" role="presentation">' + esc(L.none) + "</li>";
+    var line = function (t) { return '<li class="rc-q-none" role="presentation">' + esc(t) + "</li>"; };
     res.hidden = false; inp.setAttribute("aria-expanded", "true");
-    cnt.textContent = items.length ? fmt(items.length > 1 ? L.n_res_pl : L.n_res, { n: items.length }) + ", " + fTotal() : L.none;
+    if (gSrc && !gIdx && !gOut) { items = []; res.innerHTML = line(L.q_wait); cnt.textContent = L.q_wait; gLoad(); return; }
+    var total = gIdx ? gTotal : items.length;
+    res.innerHTML = (items.length
+      ? items.map(function (r, i) {
+        return '<li role="option" id="rc-q-o' + i + '" aria-selected="false"><span class="rc-q-t">' + esc(r.d.title) + "</span>" +
+          (r.s ? '<span class="rc-q-w">' + esc(r.s) + "</span>" : "") + '<span class="rc-q-s">' + snip(r) + "</span></li>";
+      }).join("") + (total > items.length ? line(fmt(L.q_more, { n: items.length, t: total })) : "")
+      : line(L.none)) + (gOut ? line(L.q_off) : "");
+    cnt.textContent = (total ? fmt(total > 1 ? L.n_res_pl : L.n_res, { n: total }) + ", " + fmt(gSrc ? L.q_page : "{f}", { f: fTotal().replace(/^./, function (c) { return c.toLowerCase(); }) }) : L.none) +
+      (gOut ? ". " + L.q_off : "");
   }
   function setActive(i) {
     var opts = res.querySelectorAll('[role="option"]');
@@ -804,15 +930,36 @@
     var r = items[i];
     if (!r) return;
     closeRes();
+    if (r.u) {
+      // Les pages annexes n’ont pas ce script : rien n’y effacerait les mots cherchés.
+      if (r.a) try { sessionStorage.setItem(gKey, JSON.stringify({ q: inp.value, u: r.u })); } catch (e) {}
+      location.assign(r.u);
+      return;
+    }
     if (root.classList.contains("rc-gallery")) setGallery(false);
-    var el = document.getElementById(r.d.id), h = el.querySelector(TITRES);
     history.replaceState(null, "", "#" + r.d.id);
-    el.scrollIntoView({ block: "start" });
+    document.getElementById(r.d.id).scrollIntoView({ block: "start" });
+    gLand(r.d.id);
+  }
+  function gLand(id) {
+    var el = document.getElementById(id), h = el && el.querySelector(TITRES);
     if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
-    fFirstIn(el);  
+    if (el) fFirstIn(el);
+  }
+  function gArrive() {
+    var last = null;
+    try { last = JSON.parse(sessionStorage.getItem(gKey)); sessionStorage.removeItem(gKey); } catch (e) {}
+    if (!last || !last.q || last.u !== gHere + location.hash) return;
+    inp.value = last.q;
+    render(last.q, true);
+    gLand(location.hash.slice(1));
+    var again = function () {
+      setTimeout(function () { if (document.activeElement === document.body) gLand(location.hash.slice(1)); }, 60);
+    };
+    if (document.readyState === "complete") again(); else window.addEventListener("load", again, { once: true });
   }
   inp.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { render(inp.value); }, 120); });
-  inp.addEventListener("focus", function () { if (inp.value.trim()) render(inp.value); });
+  inp.addEventListener("focus", function () { gLoad(); if (inp.value.trim()) render(inp.value); });
   inp.addEventListener("blur", function () { setTimeout(closeRes, 150); });
   
   
@@ -834,7 +981,13 @@
       if (!res.hidden || fOn) { closeRes(); fClear(); } else { inp.value = ""; render(""); }
     }
   });
-  res.addEventListener("mousedown", function (e) { var li = e.target.closest('[role="option"]'); if (li) { e.preventDefault(); go(parseInt(li.id.slice(6), 10)); } });
+  res.addEventListener("mousedown", function (e) {
+    var li = e.target.closest('[role="option"]');
+    if (!li || e.button > 1) return;
+    e.preventDefault();
+    var i = parseInt(li.id.slice(6), 10), r = items[i];
+    if (r && (e.button === 1 || e.ctrlKey || e.metaKey)) window.open(r.u || "#" + r.d.id, "_blank", "noopener"); else go(i);
+  });
 
   
   
@@ -1519,4 +1672,5 @@
   
   if (cvList.length) { if (document.fonts && document.fonts.ready) document.fonts.ready.then(cvStart); else cvStart(); }
   if (location.hash.length > 1) hjStart(false);
+  if (gSrc) gArrive();
 })();
