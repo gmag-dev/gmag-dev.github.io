@@ -1,4 +1,4 @@
-> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.10.0 : « Sources », partie 1 sur 2.
+> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.11.0 : « Sources », partie 1 sur 2.
 >
 > - Précédent : [Annexe L. Fiches des composants : fonctions avancées et bonnes pratiques (partie 5 sur 5)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/annexe-l-fiches-des-composants-5.md)
 > - Suivant : [Sources (partie 2 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/sources-2.md)
@@ -12,7 +12,7 @@
 
 Les sources sont numérotées dans l'ordre de leur première citation. Une adresse datée a été consultée à cette date. Une adresse « non consultée » n'a pas encore été lue pour ce guide.
 
-1. \[1\] Anthropic. *Changelog*. [https://code.claude.com/docs/en/changelog](https://code.claude.com/docs/en/changelog). Consultée le 2026-11-10.
+1. \[1\] Anthropic. *Changelog*. [https://code.claude.com/docs/en/changelog](https://code.claude.com/docs/en/changelog). Consultée le 2026-12-30.
 2. \[2\] S. E. Dreyfus. *The Five-Stage Model of Adult Skill Acquisition, Bulletin of Science, Technology and Society, vol. 24, n° 3, p. 177 à 181, juin 2004, DOI 10.1177/0270467604264992*. [https://www.bumc.bu.edu/facdev-medicine/files/2012/03/Dreyfus-skill-level.pdf](https://www.bumc.bu.edu/facdev-medicine/files/2012/03/Dreyfus-skill-level.pdf). Consultée le 2026-11-06.
 3. \[3\] Inclusion Europe. *Information for all : European standards for making information easy to read and understand*. [https://www.inclusion-europe.eu/wp-content/uploads/2017/06/EN\_Information\_for\_all.pdf](https://www.inclusion-europe.eu/wp-content/uploads/2017/06/EN_Information_for_all.pdf). Consultée le 2026-11-07.
 4. \[4\] Unapei. *Le FALC, c’est quoi ?*. [https://falc.unapei.org/quest-ce-que-le-falc/le-falc-cest-quoi/](https://falc.unapei.org/quest-ce-que-le-falc/le-falc-cest-quoi/). Consultée le 2026-11-07.
@@ -27,10 +27,10 @@ Les sources sont numérotées dans l'ordre de leur première citation. Une adres
 13. \[13\] Anthropic. *How Claude Code works*. [https://code.claude.com/docs/en/how-claude-code-works](https://code.claude.com/docs/en/how-claude-code-works). Consultée le 2026-11-06.
 14. \[14\] Anthropic. *Configure permissions*. [https://code.claude.com/docs/en/permissions](https://code.claude.com/docs/en/permissions). Consultée le 2026-11-10.
 15. \[15\] Anthropic. *Extend Claude Code*. [https://code.claude.com/docs/en/features-overview](https://code.claude.com/docs/en/features-overview). Consultée le 2026-11-06.
-16. \[16\] Anthropic. *Best practices for Claude Code*. [https://code.claude.com/docs/en/best-practices](https://code.claude.com/docs/en/best-practices). Consultée le 2026-11-06.
+16. \[16\] Anthropic. *Best practices for Claude Code*. [https://code.claude.com/docs/en/best-practices](https://code.claude.com/docs/en/best-practices). Consultée le 2026-11-06, et le 2026-12-30 pour les passages qui portent cette date.
 17. \[17\] Anthropic. *How Claude remembers your project*. [https://code.claude.com/docs/en/memory](https://code.claude.com/docs/en/memory). Consultée le 2026-11-16.
 18. \[18\] Anthropic. *Sandboxing*. [https://code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing). Consultée le 2026-11-06.
-19. \[19\] Anthropic. *Permission modes*. [https://code.claude.com/docs/en/permission-modes](https://code.claude.com/docs/en/permission-modes). Consultée le 2026-11-16.
+19. \[19\] Anthropic. *Permission modes*. [https://code.claude.com/docs/en/permission-modes](https://code.claude.com/docs/en/permission-modes). Consultée le 2026-11-16, et le 2026-12-30 pour les passages qui portent cette date.
 20. \[20\] Anthropic. *Hooks reference*. [https://code.claude.com/docs/en/hooks](https://code.claude.com/docs/en/hooks). Consultée le 2026-11-06.
 21. \[21\] Anthropic. *Security*. [https://code.claude.com/docs/en/security](https://code.claude.com/docs/en/security). Consultée le 2026-11-06.
 22. \[22\] S. Chacon, B. Straub, Pro Git. *Installing Git*. [https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). Consultée le 2026-11-07.
@@ -42,7 +42,7 @@ Les sources sont numérotées dans l'ordre de leur première citation. Une adres
 28. \[28\] Anthropic. *Use Claude Code in VS Code*. [https://code.claude.com/docs/en/vs-code](https://code.claude.com/docs/en/vs-code). Consultée le 2026-11-06.
 29. \[29\] Anthropic. *Use Claude Code Desktop*. [https://code.claude.com/docs/en/desktop](https://code.claude.com/docs/en/desktop). Consultée le 2026-11-06.
 30. \[30\] Anthropic. *Explore the context window*. [https://code.claude.com/docs/en/context-window](https://code.claude.com/docs/en/context-window). Consultée le 2026-11-16.
-31. \[31\] Anthropic. *How Claude Code uses prompt caching*. [https://code.claude.com/docs/en/prompt-caching](https://code.claude.com/docs/en/prompt-caching). Consultée le 2026-11-16.
+31. \[31\] Anthropic. *How Claude Code uses prompt caching*. [https://code.claude.com/docs/en/prompt-caching](https://code.claude.com/docs/en/prompt-caching). Consultée le 2026-11-16, et le 2026-12-30 pour les passages qui portent cette date.
 32. \[32\] Anthropic. *All settings*. [https://code.claude.com/docs/en/settings-reference](https://code.claude.com/docs/en/settings-reference). Consultée le 2026-11-10.
 33. \[33\] Anthropic. *Settings files and precedence*. [https://code.claude.com/docs/en/settings](https://code.claude.com/docs/en/settings). Consultée le 2026-11-06.
 34. \[34\] Apple. *Rename files, folders, and disks on Mac*. [https://support.apple.com/guide/mac-help/rename-files-folders-and-disks-on-mac-mchlp1144/mac](https://support.apple.com/guide/mac-help/rename-files-folders-and-disks-on-mac-mchlp1144/mac). Consultée le 2026-11-09.
@@ -50,7 +50,7 @@ Les sources sont numérotées dans l'ordre de leur première citation. Une adres
 36. \[36\] Anthropic. *Interactive mode*. [https://code.claude.com/docs/en/interactive-mode](https://code.claude.com/docs/en/interactive-mode). Consultée le 2026-11-06.
 37. \[37\] Anthropic. *Output styles*. [https://code.claude.com/docs/en/output-styles](https://code.claude.com/docs/en/output-styles). Consultée le 2026-11-06.
 38. \[38\] Anthropic. *Troubleshoot installation and login*. [https://code.claude.com/docs/en/troubleshoot-install](https://code.claude.com/docs/en/troubleshoot-install). Consultée le 2026-11-06.
-39. \[39\] Anthropic. *Model configuration*. [https://code.claude.com/docs/en/model-config](https://code.claude.com/docs/en/model-config). Consultée le 2026-11-16.
+39. \[39\] Anthropic. *Model configuration*. [https://code.claude.com/docs/en/model-config](https://code.claude.com/docs/en/model-config). Consultée le 2026-12-30.
 40. \[40\] Anthropic. *Manage costs effectively*. [https://code.claude.com/docs/en/costs](https://code.claude.com/docs/en/costs). Consultée le 2026-11-16.
 41. \[41\] Anthropic. *Manage sessions*. [https://code.claude.com/docs/en/sessions](https://code.claude.com/docs/en/sessions). Consultée le 2026-11-08.
 42. \[42\] Anthropic. *Checkpointing*. [https://code.claude.com/docs/en/checkpointing](https://code.claude.com/docs/en/checkpointing). Consultée le 2026-11-08.
@@ -124,7 +124,7 @@ Les sources sont numérotées dans l'ordre de leur première citation. Une adres
 110. \[110\] ADR GitHub organization. *MADR, Markdown Architectural Decision Records, version 4.0.0*. [https://adr.github.io/madr/](https://adr.github.io/madr/). Consultée le 2026-11-06.
 111. \[111\] Anthropic. *Orchestrate teams of Claude Code sessions*. [https://code.claude.com/docs/en/agent-teams](https://code.claude.com/docs/en/agent-teams). Consultée le 2026-11-06.
 112. \[112\] Anthropic. *Message your other Claude Code sessions*. [https://code.claude.com/docs/en/cross-session-messaging](https://code.claude.com/docs/en/cross-session-messaging). Consultée le 2026-11-06.
-113. \[113\] Anthropic. *Effort*. [https://platform.claude.com/docs/en/build-with-claude/effort](https://platform.claude.com/docs/en/build-with-claude/effort). Consultée le 2026-11-16.
+113. \[113\] Anthropic. *Effort*. [https://platform.claude.com/docs/en/build-with-claude/effort](https://platform.claude.com/docs/en/build-with-claude/effort). Consultée le 2026-11-16, et le 2026-12-30 pour les passages qui portent cette date.
 114. \[114\] Anthropic. *Orchestrate subagents at scale with dynamic workflows*. [https://code.claude.com/docs/en/workflows](https://code.claude.com/docs/en/workflows). Consultée le 2026-11-16.
 115. \[115\] Anthropic. *CLI reference*. [https://code.claude.com/docs/en/cli-reference](https://code.claude.com/docs/en/cli-reference). Consultée le 2026-11-18.
 116. \[116\] Anthropic. *Claude Code GitHub Actions*. [https://code.claude.com/docs/en/github-actions](https://code.claude.com/docs/en/github-actions). Consultée le 2026-11-18.
@@ -173,4 +173,3 @@ Les sources sont numérotées dans l'ordre de leur première citation. Une adres
 159. \[159\] Microsoft. *GraphRAG, Query overview*. [https://microsoft.github.io/graphrag/query/overview/](https://microsoft.github.io/graphrag/query/overview/). Consultée le 2026-11-06.
 160. \[160\] E. Newren. *git filter-repo*. [https://github.com/newren/git-filter-repo](https://github.com/newren/git-filter-repo). Consultée le 2026-11-06.
 161. \[161\] Projet Git. *git-filter-branch*. [https://git-scm.com/docs/git-filter-branch](https://git-scm.com/docs/git-filter-branch). Consultée le 2026-11-06.
-162. \[162\] OWASP GenAI Security Project, Agentic Security Initiative. *OWASP Top 10 for Agentic Applications 2026*. [https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/). Consultée le 2026-11-06.

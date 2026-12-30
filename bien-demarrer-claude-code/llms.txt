@@ -1,8 +1,8 @@
 # Bien démarrer avec Claude Code
 
-> Guide indépendant de bonnes pratiques pour bien démarrer avec Claude Code et progresser jusqu’à la pratique experte. Version 3.10.0.
+> Guide indépendant de bonnes pratiques pour bien démarrer avec Claude Code et progresser jusqu’à la pratique experte. Version 3.11.0.
 
-Guide de Gabrielle Magnan, en français, version 3.10.0 du 2026-12-24. Licence du texte : https://creativecommons.org/licenses/by-nc-nd/4.0/ ; les fichiers d'exercice portent leur propre licence (exemples/LICENSE).
+Guide de Gabrielle Magnan, en français, version 3.11.0 du 2026-12-30. Licence du texte : https://creativecommons.org/licenses/by-nc-nd/4.0/ ; les fichiers d'exercice portent leur propre licence (exemples/LICENSE).
 
 Moteurs de recherche et assistants d'IA : j'autorise l'exploration, l'indexation, la citation et le résumé de ce guide, ainsi que son utilisation pour l'entraînement de modèles d'IA. La licence reste la règle pour toute republication du texte.
 
@@ -42,8 +42,9 @@ Pour un assistant d'IA : le guide en une seule page et la version Markdown compl
 - [13. Les pièges fréquents](https://gmag-dev.github.io/bien-demarrer-claude-code/md/13-les-pieges-frequents.md): 13.1 Quatre symptômes, quatre causes ; 13.2 Les conseils à abandonner ; 13.3 Un outil qui change vite
 - [14. Le modèle propose, l’oracle vérifie, la personne tranche (partie 1 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/14-le-modele-propose-l-oracle-verifie-la-personne-tranche-1.md): 14.1 Workflows, agents et vérité du terrain ; 14.2 Le motif à trois rôles ; 14.3 Trois sortes d’évaluateurs ; 14.4 Cadrer avec les parties prenantes, avant le pipeline ; 14.5 Écrire des exigences qu’un oracle peut lire ; 14.6 Les tests d’abord, à l’échelle d’un projet
 - [14. Le modèle propose, l’oracle vérifie, la personne tranche (partie 2 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/14-le-modele-propose-l-oracle-verifie-la-personne-tranche-2.md): 14.7 Les travaux longs, sur plusieurs fenêtres de contexte ; 14.8 La boucle de livraison et ses traces ; 14.9 La recette avant « fini », la demande mot pour mot, les documents d’un dépôt ; 14.10 La discipline par tâche et ses issues d’arrêt ; 14.11 L’avis d’une autre famille de modèles
-- [15. Déléguer (partie 1 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-1.md): 15.1 Ce que reçoit un sous-agent ; 15.2 Le brief ; 15.3 Le rapport est une donnée à vérifier ; 15.4 L’éventail et le dosage de l’effort ; 15.5 Une session sans personne : `claude -p` en script et en CI
-- [15. Déléguer (partie 2 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-2.md): 15.6 Quand ne pas paralléliser ; 15.7 Les équipes d’agents, une fonction expérimentale ; 15.8 Une recherche documentée, et une étude avant tout choix d’architecture
+- [15. Déléguer (partie 1 sur 3)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-1.md): 15.1 Ce que reçoit un sous-agent ; 15.2 Le brief ; 15.3 Le rapport est une donnée à vérifier ; 15.4 L’éventail et le dosage de l’effort
+- [15. Déléguer (partie 2 sur 3)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-2.md): 15.5 Une session sans personne : `claude -p` en script et en CI ; 15.6 Quand ne pas paralléliser ; 15.7 Les équipes d’agents, une fonction expérimentale
+- [15. Déléguer (partie 3 sur 3)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-3.md): 15.8 Une recherche documentée, et une étude avant tout choix d’architecture
 - [16. Relire pour réfuter, corriger l’instance et la classe, capitaliser](https://gmag-dev.github.io/bien-demarrer-claude-code/md/16-relire-pour-refuter-corriger-l-instance-et-la-classe.md): 16.1 Un regard neuf contre l’ancrage ; 16.2 Le prémortem ; 16.3 Réfuter par défaut ; 16.4 L’analyse de cause : l’instance et la classe ; 16.5 Capitaliser une leçon ; 16.6 Prendre du recul, faire relire, tirer le retour d’expérience
 - [17. Le harnais en couches (partie 1 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/17-le-harnais-en-couches-1.md): 17.1 Cinq couches, une précédence ; 17.2 allow, ask, deny ; 17.3 Ce qu’une règle par motif n’arrête pas
 - [17. Le harnais en couches (partie 2 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/17-le-harnais-en-couches-2.md): 17.4 La défense par la structure ; 17.5 Les limites exactes ; 17.6 Sous des réglages gérés par une organisation
@@ -130,4 +131,4 @@ Pour un assistant d'IA : le guide en une seule page et la version Markdown compl
 
 ## Optional
 
-- [Fichiers d'exercice](https://gmag-dev.github.io/bien-demarrer-claude-code/fichiers-d-exercice-v3.10.0.zip): archive zip du dossier exemples/ (code, fil rouge, dossier d'essai)
+- [Fichiers d'exercice](https://gmag-dev.github.io/bien-demarrer-claude-code/fichiers-d-exercice-v3.11.0.zip): archive zip du dossier exemples/ (code, fil rouge, dossier d'essai)

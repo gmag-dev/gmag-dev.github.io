@@ -1,4 +1,4 @@
-> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.10.0 : « Sources », partie 2 sur 2.
+> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.11.0 : « Sources », partie 2 sur 2.
 >
 > - Reprise : ce morceau poursuit une liste du morceau précédent, coupée entre deux entrées
 > - Précédent : [Sources (partie 1 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/sources-1.md)
@@ -9,6 +9,7 @@
 
 ---
 
+162. \[162\] OWASP GenAI Security Project, Agentic Security Initiative. *OWASP Top 10 for Agentic Applications 2026*. [https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/). Consultée le 2026-11-06.
 163. \[163\] NIST. *SP 800-218, Secure Software Development Framework (SSDF) Version 1.1*. [https://csrc.nist.gov/pubs/sp/800/218/final](https://csrc.nist.gov/pubs/sp/800/218/final). Consultée le 2026-11-06.
 164. \[164\] NIST. *Secure Software Development Framework*. [https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf). Consultée le 2026-11-06.
 165. \[165\] NIST. *SP 800-218 Rev. 1 (initial public draft), SSDF Version 1.2*. [https://csrc.nist.gov/pubs/sp/800/218/r1/ipd](https://csrc.nist.gov/pubs/sp/800/218/r1/ipd). Consultée le 2026-11-06.
@@ -73,7 +74,7 @@ Bien démarrer avec Claude Code
 
 Guide de bonnes pratiques et exercices, du premier jour à la pratique experte humaniste
 
-Autrice : Gabrielle Magnan · Version : 3.10.0+publique.web · 24 décembre 2026 · Édition publique
+Autrice : Gabrielle Magnan · Version : 3.11.0+publique.web · 30 décembre 2026 · Édition publique
 
 Texte de Gabrielle Magnan. Le fond vient de mes années d’expérience. Je l’ai rédigé, puis une IA l’a relu et amélioré, et a proposé des passages que j’ai validés. Les illustrations sont générées par une IA.
 

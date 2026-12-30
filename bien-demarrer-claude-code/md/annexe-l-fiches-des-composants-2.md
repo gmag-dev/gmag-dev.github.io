@@ -1,4 +1,4 @@
-> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.10.0 : « Annexe L. Fiches des composants : fonctions avancées et bonnes pratiques », partie 2 sur 5.
+> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.11.0 : « Annexe L. Fiches des composants : fonctions avancées et bonnes pratiques », partie 2 sur 5.
 >
 > - Précédent : [Annexe L. Fiches des composants : fonctions avancées et bonnes pratiques (partie 1 sur 5)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/annexe-l-fiches-des-composants-1.md)
 > - Suivant : [Annexe L. Fiches des composants : fonctions avancées et bonnes pratiques (partie 3 sur 5)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/annexe-l-fiches-des-composants-3.md)
@@ -113,7 +113,7 @@ Le même partage, en texte :
 - Les modifications d’un sous-agent ne sont en général pas dans les points de contrôle : `/rewind` ne les défait pas, git oui [\[42\]](https://gmag-dev.github.io/bien-demarrer-claude-code/sources.html#src-checkpointing).
 - La liste de types `Agent(...)` est ignorée dans un sous-agent ordinaire : elle ne vaut que pour l’agent lancé par `--agent` [\[44\]](https://gmag-dev.github.io/bien-demarrer-claude-code/sources.html#src-sub-agents).
 
-**Génération Claude 5.** Le champ `model` accepte `fable`, `opus`, `sonnet`, `haiku`, `inherit` ou un identifiant complet comme `claude-opus-5-5`. Par défaut, Explore prend le modèle de votre conversation. Quand elle tourne sur un modèle Fable, avec un abonnement Claude, un compte de la Console ou une passerelle, Explore tourne sur le modèle de l’alias `opus` [\[44\]](https://gmag-dev.github.io/bien-demarrer-claude-code/sources.html#src-sub-agents).
+**Génération Claude 5.** Le champ `model` accepte `fable`, `opus`, `sonnet`, `haiku`, `inherit` ou un identifiant complet comme `claude-opus-5-6`. Par défaut, Explore prend le modèle de votre conversation. Quand elle tourne sur un modèle Fable, avec un abonnement Claude, un compte de la Console ou une passerelle, Explore tourne sur le modèle de l’alias `opus` [\[44\]](https://gmag-dev.github.io/bien-demarrer-claude-code/sources.html#src-sub-agents).
 
 **Dans le guide.** [Chapitre 8](https://gmag-dev.github.io/bien-demarrer-claude-code/8-le-travail-en-parallele.html#ch8), sections [3.4](https://gmag-dev.github.io/bien-demarrer-claude-code/3-la-fenetre-de-contexte.html#s3-4), [15.1](https://gmag-dev.github.io/bien-demarrer-claude-code/15-deleguer.html#s15-1) à [15.7](https://gmag-dev.github.io/bien-demarrer-claude-code/15-deleguer.html#s15-7), [21.5](https://gmag-dev.github.io/bien-demarrer-claude-code/21-ecrire-des-skills-des-agents-et-des-artefacts.html#s21-5) et [21.6](https://gmag-dev.github.io/bien-demarrer-claude-code/21-ecrire-des-skills-des-agents-et-des-artefacts.html#s21-6).
 

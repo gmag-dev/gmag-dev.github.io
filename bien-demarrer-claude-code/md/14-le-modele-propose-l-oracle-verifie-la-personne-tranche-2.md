@@ -1,7 +1,7 @@
-> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.10.0 : « 14. Le modèle propose, l’oracle vérifie, la personne tranche », partie 2 sur 2.
+> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.11.0 : « 14. Le modèle propose, l’oracle vérifie, la personne tranche », partie 2 sur 2.
 >
 > - Précédent : [14. Le modèle propose, l’oracle vérifie, la personne tranche (partie 1 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/14-le-modele-propose-l-oracle-verifie-la-personne-tranche-1.md)
-> - Suivant : [15. Déléguer (partie 1 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-1.md)
+> - Suivant : [15. Déléguer (partie 1 sur 3)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-1.md)
 > - Sommaire : [llms.txt](https://gmag-dev.github.io/bien-demarrer-claude-code/llms.txt), tous les morceaux dans l'ordre de lecture
 > - Page en ligne : <https://gmag-dev.github.io/bien-demarrer-claude-code/14-le-modele-propose-l-oracle-verifie-la-personne-tranche.html#h-s14-7>
 > - Licence du texte : <https://creativecommons.org/licenses/by-nc-nd/4.0/>

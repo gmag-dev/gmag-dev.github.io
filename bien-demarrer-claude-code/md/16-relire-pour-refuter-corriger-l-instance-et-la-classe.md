@@ -1,6 +1,6 @@
-> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.10.0 : « 16. Relire pour réfuter, corriger l’instance et la classe, capitaliser ».
+> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.11.0 : « 16. Relire pour réfuter, corriger l’instance et la classe, capitaliser ».
 >
-> - Précédent : [15. Déléguer (partie 2 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-2.md)
+> - Précédent : [15. Déléguer (partie 3 sur 3)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-3.md)
 > - Suivant : [17. Le harnais en couches (partie 1 sur 2)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/17-le-harnais-en-couches-1.md)
 > - Sommaire : [llms.txt](https://gmag-dev.github.io/bien-demarrer-claude-code/llms.txt), tous les morceaux dans l'ordre de lecture
 > - Page en ligne : <https://gmag-dev.github.io/bien-demarrer-claude-code/16-relire-pour-refuter-corriger-l-instance-et-la-classe.html#h-ch16>
