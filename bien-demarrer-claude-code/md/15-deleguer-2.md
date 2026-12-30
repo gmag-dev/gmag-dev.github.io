@@ -1,4 +1,4 @@
-> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.11.0 : « 15. Déléguer », partie 2 sur 3.
+> Morceau de la version Markdown de **Bien démarrer avec Claude Code**, version 3.11.1 : « 15. Déléguer », partie 2 sur 3.
 >
 > - Précédent : [15. Déléguer (partie 1 sur 3)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-1.md)
 > - Suivant : [15. Déléguer (partie 3 sur 3)](https://gmag-dev.github.io/bien-demarrer-claude-code/md/15-deleguer-3.md)
